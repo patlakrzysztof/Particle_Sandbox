@@ -1,7 +1,7 @@
 #pragma once
 
 enum class ParticleType {
-	Sand
+	Empty,Sand
 };
 
 class Particle {
