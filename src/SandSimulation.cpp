@@ -9,5 +9,9 @@ void SandSimulation::setParticle(int x, int y, Particle particle) {
 }
 
 void SandSimulation::update() {
-	
+	for (int i = 0;i < width_ * height_;i++) {
+		if (grid_[i].getType() == ParticleType::Sand) {
+
+		}
+	}
 };
