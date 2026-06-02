@@ -1,8 +1,13 @@
 #include <SFML/Graphics.hpp>
 
+#include "Settings.h"
+
 class App {
-public:
+	const Settings settings_;
+
+	public:
+	App();
 	void run();
 	void update();
-	void render();
+	void render(const sf::RenderWindow& renderWindow);
 };
