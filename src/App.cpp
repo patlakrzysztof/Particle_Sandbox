@@ -2,17 +2,12 @@
 
 #include "GridShape.h"
 
-App::App() {
-
-}
+// App::App() {
+// 	init();
+// }
 
 void App::run()
 {
-	sf::RenderWindow window_(sf::VideoMode({ 200, 200 }), "SFML works!");
-
-	sf::CircleShape shape(100.f);
-	shape.setFillColor(sf::Color::Green);
-
 	while (window_.isOpen())
 	{
 		while (const std::optional event = window_.pollEvent())
@@ -24,15 +19,21 @@ void App::run()
 		window_.clear();
 
 		update();
-		render(window_);
+		render();
 
 		window_.display();
 	}
 }
 
-void App::update()
-{}
+void App::update() {
+	sandSimulation_.update();
+}
 
-void App::render(const sf::RenderWindow& renderWindow) {
-	// window_.draw()
+void App::render() {
+	window_.draw(sandSimulation_);
+	window_.draw(gridShape_);
+}
+
+void App::init() {
+
 }

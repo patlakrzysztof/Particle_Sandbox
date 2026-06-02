@@ -1,20 +1,32 @@
+#pragma once
+
 #include <vector>
 #include "Particle.h"
+#include "Settings.h"
 
-class SandSimulation {
+#include "SFML/Graphics.hpp"
+
+class SandSimulation : public sf::Drawable {
 public:
 
-	SandSimulation(int width, int height) :width_(width), height_(height), grid_(width* height, Particle(ParticleType::Empty)) {};
+	SandSimulation(const unsigned int& width, const unsigned int& height, const Settings& settings) :
+		width_(width), height_(height),
+		grid_(width * height, Particle(ParticleType::Empty)), settings_(settings) {
+		vertexArray_.setPrimitiveType(sf::PrimitiveType::Triangles);
+		vertexArray_.resize(width_ * height_ * 6);
+	};
 
 	Particle& getParticle(int x, int y){ return grid_[x + y * width_];};
-
 	void setParticle(int x, int y, Particle particle){ grid_[x + y * width_] = particle;};
-
 	std::vector<Particle> getGrid(){ return grid_;};
 
 	void update();
 private:
-	int width_;
-	int height_;
+	const unsigned int width_;
+	const unsigned int height_;
+	const Settings settings_;
 	std::vector<Particle> grid_;
+	sf::VertexArray vertexArray_;
+
+	void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
 };

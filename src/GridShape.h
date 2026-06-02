@@ -10,13 +10,13 @@
 
 class GridShape : public sf::Drawable{
 public:
-    GridShape(int width, int height, int particleSize) : width_(width),
+    GridShape(const unsigned& width, const unsigned& height, const double& particleSize) : width_(width),
         height_(height),
         particleSize_(particleSize) {};
 private:
-    int width_;
-    int height_;
-    int particleSize_;
+    const unsigned int width_;
+    const unsigned int height_;
+    const double particleSize_;
 
     void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
 };
