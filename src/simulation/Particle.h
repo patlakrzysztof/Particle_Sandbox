@@ -3,7 +3,12 @@
 #include <SFML/Graphics.hpp>
 
 enum class ParticleType {
-	Empty,Sand,Wood,Water,Hovered
+	Empty,
+	Sand,
+	Wood,
+	Hovered,
+	Water,
+	Gas
 };
 
 inline sf::Color getParticleColor(ParticleType particle) {

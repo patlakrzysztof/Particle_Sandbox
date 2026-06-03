@@ -17,8 +17,9 @@ public:
 		sandSimulation_(settings_),
 		simulationImage_(settings_),
 		leftMousePressed_(false),
-	mousePosition_({0, 0})
-	{ Converter::setSettings(settings_); window_.setFramerateLimit(20); };
+		rightMousePressed_(false),
+		mousePosition_({0, 0})
+	{ Converter::setSettings(settings_); window_.setFramerateLimit(60); };
 
 	void run();
 	void update();

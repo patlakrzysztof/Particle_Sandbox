@@ -60,6 +60,7 @@ void App::run()
 				sandSimulation_.setParticle(vec.x, vec.y, ParticleType::Empty);
 			}
 		}
+
 		prev.clear();
 
 		// brush
