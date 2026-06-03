@@ -22,8 +22,6 @@ void SandSimulation::update() {
 
 	newGrid_[width_/2] = Particle(ParticleType::Sand);
 
-
-
 	// moving particles
 	for (int row = height_-1; row >= 0 ; --row) {
 		for (int col = 0; col < width_; ++col) {
@@ -90,6 +88,40 @@ void SandSimulation::updateWood(int row, int col) {
 }
 
 void SandSimulation::updateWater(int row, int col) {
+	int i = Converter::convertFrom2DToLinear(row,col);
+	bool b = dist_(engine_);
+
+	if (i + width_ < width_ * height_) {
+
+	   // falling directly down
+	   if (grid_[i + width_].getType() == ParticleType::Empty || grid_[i + width_].getType() == ParticleType::Hovered) {
+	      grid_[i].setType(ParticleType::Empty);
+	      grid_[i + width_].setType(ParticleType::Water);
+	   } else {
+	       //particle has solid ground now
+	       if (b) {
+	           // b is a random boolean, for randomizing particle direction
+	           if (col + 1 < width_ && grid_[i + 1].getType() == ParticleType::Empty || grid_[i + 1].getType() == ParticleType::Hovered) {
+	               grid_[i].setType(ParticleType::Empty);
+	               grid_[i + 1].setType(ParticleType::Water);
+	           } // falling to the left
+	           else if (col - 1 >= 0 && grid_[i - 1].getType() == ParticleType::Empty || grid_[i - 1].getType() == ParticleType::Hovered) {
+	               grid_[i].setType(ParticleType::Empty);
+	               grid_[i - 1].setType(ParticleType::Water);
+	           }
+	       } else {
+	           // falling to the left
+	           if (col - 1 >= 0 && grid_[i - 1].getType() == ParticleType::Empty || grid_[i - 1].getType() == ParticleType::Hovered) {
+	               grid_[i].setType(ParticleType::Empty);
+	               grid_[i - 1].setType(ParticleType::Water);
+	           } // falling to the right
+	           else if (col + 1 < width_ && grid_[i + 1].getType() == ParticleType::Empty || grid_[i + 1].getType() == ParticleType::Hovered) {
+	               grid_[i].setType(ParticleType::Empty);
+	               grid_[i + 1].setType(ParticleType::Water);
+	           }
+	       }
+	   }
+	}
 }
 
 void SandSimulation::updateGas(int row, int col) {
