@@ -1,13 +1,13 @@
 #include <SFML/Graphics.hpp>
 
-#include "GridShape.h"
-#include "SandSimulation.h"
-#include "Settings.h"
-#include "SimulationImage.h"
+#include "UI/GridShape.h"
+#include "simulation/SandSimulation.h"
+#include "settings/Settings.h"
+#include "UI/SimulationImage.h"
 #include <iostream>
 #include <math.h>
 
-#include "Converter.h"
+#include "utils/Converter.h"
 
 class App {
 public:
@@ -16,7 +16,7 @@ public:
 		gridShape_(settings_.windowWidth, settings_.windowHeight, settings_.particleSize),
 		sandSimulation_(settings_),
 		simulationImage_(settings_),
-		mousePressed_(false),
+		leftMousePressed_(false),
 	mousePosition_({0, 0})
 	{ Converter::setSettings(settings_); window_.setFramerateLimit(20); };
 
@@ -32,5 +32,6 @@ private:
 	SandSimulation sandSimulation_;
 	SimulationImage simulationImage_;
 	sf::Vector2i mousePosition_;
-	bool mousePressed_;
+	bool leftMousePressed_;
+	bool rightMousePressed_;
 };

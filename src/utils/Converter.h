@@ -4,7 +4,7 @@
 
 #ifndef CMAKESFMLPROJECT_CONVERTER_H
 #define CMAKESFMLPROJECT_CONVERTER_H
-#include "Settings.h"
+#include "../settings/Settings.h"
 #include <iostream>
 
 

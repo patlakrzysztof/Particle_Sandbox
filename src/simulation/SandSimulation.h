@@ -2,7 +2,7 @@
 
 #include <vector>
 #include "Particle.h"
-#include "Settings.h"
+#include "../settings/Settings.h"
 
 #include "SFML/Graphics.hpp"
 

@@ -3,7 +3,7 @@
 //
 #pragma once
 
-#include "Particle.h"
+#include "../simulation/Particle.h"
 
 #ifndef CMAKESFMLPROJECT_SETTINGS_H
 #define CMAKESFMLPROJECT_SETTINGS_H
@@ -23,7 +23,10 @@ struct Settings {
     int iBrush = 0;
 
     [[nodiscard]] ParticleType getBrushParticleType() const {return brushTypes[iBrush];}
-    void nextBrush() {(++iBrush)%=brushTypes.size();}
+    void nextBrush() {
+        (++iBrush)%=brushTypes.size();
+
+    }
 };
 
 

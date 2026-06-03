@@ -6,7 +6,7 @@
 #define CMAKESFMLPROJECT_SIMULATIONIMAGE_H
 #include <SFML//Graphics.hpp>
 #include <vector>
-#include "Settings.h"
+#include "../settings/Settings.h"
 
 
 class SimulationImage : public sf::Drawable{

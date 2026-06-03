@@ -12,16 +12,16 @@ FetchContent_Declare(SFML
     SYSTEM)
 FetchContent_MakeAvailable(SFML)
 
-add_executable(main src/main.cpp src/App.cpp "src/App.h" "src/SandSimulation.cpp" "src/SandSimulation.h" "src/Particle.h"
-        src/Settings.h
-        src/GridShape.h
-        src/GridShape.cpp
-        src/Converter.cpp
-        src/Converter.h
-        src/Converter.h
-        src/Converter.cpp
-        src/SimulationImage.cpp
-        src/SimulationImage.h
+add_executable(main src/main.cpp src/App.cpp "src/App.h" "src/simulation/SandSimulation.cpp" "src/simulation/SandSimulation.h" "src/simulation/Particle.h"
+        src/settings/Settings.h
+        src/UI/GridShape.h
+        src/UI/GridShape.cpp
+        src/utils/Converter.cpp
+        src/utils/Converter.h
+        src/utils/Converter.h
+        src/utils/Converter.cpp
+        src/UI/SimulationImage.cpp
+        src/UI/SimulationImage.h
 )
 
 target_compile_features(main PRIVATE cxx_std_17)

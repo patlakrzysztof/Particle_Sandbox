@@ -4,6 +4,7 @@
 
 #include "SimulationImage.h"
 
+// updating vertexArray
 void SimulationImage::update(const std::vector<Particle>& grid_) {
     for (int row = 0; row < settings_.particleNumberHeight(); ++row) {
         for (int col = 0; col < settings_.particleNumberWidth(); ++col) {

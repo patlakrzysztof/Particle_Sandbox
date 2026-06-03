@@ -3,7 +3,7 @@
 #include <functional>
 #include <random>
 
-#include "Converter.h"
+#include "../utils/Converter.h"
 
 bool SandSimulation::isInside(const int x, const int y) const {
 	if (0 <= x && x < settings_.particleNumberWidth() && 0 <= y && y < settings_.particleNumberHeight())

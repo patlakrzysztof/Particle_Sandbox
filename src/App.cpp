@@ -1,6 +1,6 @@
 #include "App.h"
 
-#include "GridShape.h"
+#include "UI/GridShape.h"
 
 // App::App() {
 // 	init();
@@ -17,7 +17,7 @@ void App::run()
 
 			if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) {
 				if (keyPressed->code == sf::Keyboard::Key::R) {
-					(++settings_.iBrush)%=(settings_.brushTypes.size()) ;
+					settings_.nextBrush();
 					std::cout << settings_.iBrush << '\n';
 				}
 			}
@@ -27,12 +27,21 @@ void App::run()
 				mousePosition_.y = mouseMoved->position.y;
 			}
 
-			if(const auto* mouseMoved = event->getIf<sf::Event::MouseButtonPressed>()) {
-				mousePressed_ = true;
+			if (const auto* mousePressed = event->getIf<sf::Event::MouseButtonPressed>())
+			{
+				if (mousePressed->button == sf::Mouse::Button::Left)
+				{
+					leftMousePressed_ = true;
+				}
+				else if (mousePressed->button == sf::Mouse::Button::Right)
+				{
+					rightMousePressed_ = true;
+				}
 			}
 
 			if(const auto* mouseMoved = event->getIf<sf::Event::MouseButtonReleased>()) {
-				mousePressed_ = false;
+				leftMousePressed_ = false;
+				rightMousePressed_ = false;
 			}
 		}
 
@@ -50,6 +59,7 @@ void App::run()
 		}
 		prev.clear();
 
+		// brush
 		for (int dy = -radius; dy <= radius; ++dy) {
 			for (int dx = -radius; dx <= radius; ++dx) {
 
@@ -65,13 +75,13 @@ void App::run()
 
 				prev.emplace_back(new_x, new_y);
 
-				if (!mousePressed_ &&
+				if (!leftMousePressed_ &&
 					sandSimulation_.getParticle(new_x, new_y).getType() == ParticleType::Empty)
 				{
 					sandSimulation_.setParticle(new_x, new_y, ParticleType::Hovered);
 				}
 
-				if (mousePressed_ &&
+				if (leftMousePressed_ &&
 					sandSimulation_.getParticle(new_x, new_y).getType() == ParticleType::Empty)
 				{
 					sandSimulation_.setParticle(new_x, new_y, settings_.brushTypes[settings_.iBrush]);
@@ -85,7 +95,6 @@ void App::run()
 		render();
 
 		window_.display();
-
 
 	}
 }
