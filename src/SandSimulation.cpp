@@ -6,7 +6,7 @@
 #include "Converter.h"
 
 bool SandSimulation::isInside(const int x, const int y) const {
-	if (0 <= x && x < settings_.PARTICLE_NUMBER_WIDTH && 0 <= y && y < settings_.PARTICLE_NUMBER_HEIGHT)
+	if (0 <= x && x < settings_.particleNumberWidth() && 0 <= y && y < settings_.particleNumberHeight())
 		return true;
 	return false;
 }
@@ -73,9 +73,9 @@ void SandSimulation::update() {
 
 			const unsigned int index = ((width_*col)+row) * 6;
 
-			const float x = static_cast<float>(row) * settings_.PARTICLE_SIZE;
-			const float y = static_cast<float>(col) * settings_.PARTICLE_SIZE;
-			const float size = settings_.PARTICLE_SIZE;
+			const float x = static_cast<float>(row) * settings_.particleSize;
+			const float y = static_cast<float>(col) * settings_.particleSize;
+			const float size = settings_.particleSize;
 
 			// traingle 1
 			vertexArray_[index+0].position = sf::Vector2f(x, y); // upper left

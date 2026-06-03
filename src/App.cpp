@@ -36,10 +36,10 @@ void App::run()
 			}
 		}
 
-		const int x = mousePosition_.x/settings_.PARTICLE_SIZE;
-		const int y = mousePosition_.y/settings_.PARTICLE_SIZE;
+		const int x = mousePosition_.x/settings_.particleSize;
+		const int y = mousePosition_.y/settings_.particleSize;
 
-		const int radius = settings_.HOVER_BLOCK_RADIUS;
+		const int radius = settings_.hoverRadius;
 
 		for (int dy = -radius; dy <= radius; ++dy) {
 			for (int dx = -radius; dx <= radius; ++dx) {

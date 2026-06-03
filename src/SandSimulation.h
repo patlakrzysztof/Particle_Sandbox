@@ -10,7 +10,7 @@ class SandSimulation : public sf::Drawable {
 public:
 
 	SandSimulation(const Settings& settings) :
-		width_(settings.PARTICLE_NUMBER_WIDTH), height_(settings.PARTICLE_NUMBER_HEIGHT),
+		width_(settings.particleNumberWidth()), height_(settings.particleNumberHeight()),
 		grid_(width_ * height_, Particle(ParticleType::Empty)), settings_(settings) {
 		vertexArray_.setPrimitiveType(sf::PrimitiveType::Triangles);
 		vertexArray_.resize(width_ * height_ * 6);
