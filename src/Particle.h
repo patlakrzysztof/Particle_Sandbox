@@ -3,13 +3,17 @@
 #include <SFML/Graphics.hpp>
 
 enum class ParticleType {
-	Empty,Sand
+	Empty,Sand,Wood,Hovered
 };
 
 inline sf::Color getParticleColor(ParticleType particle) {
 	switch (particle) {
 		case ParticleType::Sand:
 			return {228, 195, 133};
+		case ParticleType::Wood:
+			return {139, 69, 19};
+		case ParticleType::Hovered:
+			return {30, 30, 30};
 		default:
 			return {0, 0, 0};
 	}

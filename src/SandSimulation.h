@@ -9,9 +9,9 @@
 class SandSimulation : public sf::Drawable {
 public:
 
-	SandSimulation(const unsigned int& width, const unsigned int& height, const Settings& settings) :
-		width_(width), height_(height),
-		grid_(width * height, Particle(ParticleType::Empty)), settings_(settings) {
+	SandSimulation(const Settings& settings) :
+		width_(settings.PARTICLE_NUMBER_WIDTH), height_(settings.PARTICLE_NUMBER_HEIGHT),
+		grid_(width_ * height_, Particle(ParticleType::Empty)), settings_(settings) {
 		vertexArray_.setPrimitiveType(sf::PrimitiveType::Triangles);
 		vertexArray_.resize(width_ * height_ * 6);
 	};
@@ -19,6 +19,7 @@ public:
 	Particle& getParticle(int x, int y){ return grid_[x + y * width_];};
 	void setParticle(int x, int y, Particle particle){ grid_[x + y * width_] = particle;};
 	std::vector<Particle> getGrid(){ return grid_;};
+	bool isInside(const int x, const int y) const;
 
 	void update();
 private:
