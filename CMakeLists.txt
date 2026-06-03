@@ -20,6 +20,8 @@ add_executable(main src/main.cpp src/App.cpp "src/App.h" "src/SandSimulation.cpp
         src/Converter.h
         src/Converter.h
         src/Converter.cpp
+        src/SimulationImage.cpp
+        src/SimulationImage.h
 )
 
 target_compile_features(main PRIVATE cxx_std_17)

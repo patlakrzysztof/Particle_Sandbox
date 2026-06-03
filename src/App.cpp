@@ -41,6 +41,15 @@ void App::run()
 
 		const int radius = settings_.hoverRadius;
 
+		static std::vector<sf::Vector2i> prev;
+
+		for (sf::Vector2i vec : prev) {
+			if (sandSimulation_.getParticle(vec.x, vec.y).getType() == ParticleType::Hovered) {
+				sandSimulation_.setParticle(vec.x, vec.y, ParticleType::Empty);
+			}
+		}
+		prev.clear();
+
 		for (int dy = -radius; dy <= radius; ++dy) {
 			for (int dx = -radius; dx <= radius; ++dx) {
 
@@ -50,8 +59,11 @@ void App::run()
 				const int new_x = x + dx;
 				const int new_y = y + dy;
 
+
 				if (!sandSimulation_.isInside(new_x, new_y))
 					continue;
+
+				prev.emplace_back(new_x, new_y);
 
 				if (!mousePressed_ &&
 					sandSimulation_.getParticle(new_x, new_y).getType() == ParticleType::Empty)
@@ -72,26 +84,6 @@ void App::run()
 		update();
 		render();
 
-		for (int dy = -radius; dy <= radius; ++dy) {
-			for (int dx = -radius; dx <= radius; ++dx) {
-
-				if (dx * dx + dy * dy > radius * radius)
-					continue;
-
-				const int new_x = x + dx;
-				const int new_y = y + dy;
-
-				if (!sandSimulation_.isInside(new_x, new_y))
-					continue;
-
-				if (!mousePressed_ &&
-					sandSimulation_.getParticle(new_x, new_y).getType() == ParticleType::Hovered)
-				{
-					sandSimulation_.setParticle(new_x, new_y, ParticleType::Empty);
-				}
-			}
-		}
-
 		window_.display();
 
 
@@ -100,13 +92,12 @@ void App::run()
 
 void App::update() {
 	sandSimulation_.update();
+	simulationImage_.update(sandSimulation_.getGrid());
 }
 
 void App::render() {
-	window_.draw(sandSimulation_);
+	window_.draw(simulationImage_);
 	window_.draw(gridShape_);
 }
 
-void App::init() {
 
-}

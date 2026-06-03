@@ -6,14 +6,15 @@
 
 #include "SFML/Graphics.hpp"
 
-class SandSimulation : public sf::Drawable {
+class SandSimulation{
 public:
 
 	SandSimulation(const Settings& settings) :
 		width_(settings.particleNumberWidth()), height_(settings.particleNumberHeight()),
-		grid_(width_ * height_, Particle(ParticleType::Empty)), settings_(settings) {
-		vertexArray_.setPrimitiveType(sf::PrimitiveType::Triangles);
-		vertexArray_.resize(width_ * height_ * 6);
+		grid_(width_ * height_, Particle(ParticleType::Empty)), settings_(settings),
+		newGrid_(width_ * height_, Particle(ParticleType::Empty)) {
+		// vertexArray_.setPrimitiveType(sf::PrimitiveType::Triangles);
+		// vertexArray_.resize(width_ * height_ * 6);
 	};
 
 	Particle& getParticle(int x, int y){ return grid_[x + y * width_];};
@@ -27,7 +28,6 @@ private:
 	const unsigned int height_;
 	const Settings settings_;
 	std::vector<Particle> grid_;
-	sf::VertexArray vertexArray_;
+	std::vector<Particle> newGrid_;
 
-	void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
 };
