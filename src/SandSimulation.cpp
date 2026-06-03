@@ -3,16 +3,24 @@
 #include <functional>
 #include <random>
 
+#include "Converter.h"
+
 void SandSimulation::update() {
-	grid_[settings_.PARTICLE_NUMBER_WIDTH/2] = Particle(ParticleType::Sand);
+	grid_[width_/2] = Particle(ParticleType::Sand);
+
+	grid_[Converter::convertFrom2DToLinear(height_/2,width_/2)] = Particle(ParticleType::Wood);
+	grid_[Converter::convertFrom2DToLinear(height_/2,width_/2+1)] = Particle(ParticleType::Wood);
+	grid_[Converter::convertFrom2DToLinear(height_/2,width_/2-1)] = Particle(ParticleType::Wood);
+
 
 	static std::default_random_engine engine(std::random_device{}());
     static std::uniform_int_distribution<> dist(0, 1);
 
+	// moving particles
     for (int col = height_ - 2; col >= 0; --col) {
        for (int row = 0; row < width_; ++row) {
 
-          int i = (width_ * col) + row;
+          int i = Converter::convertFrom2DToLinear(row,col);
 
           if (grid_[i].getType() == ParticleType::Sand) {
              bool b = dist(engine);

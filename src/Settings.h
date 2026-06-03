@@ -7,13 +7,13 @@
 
 
 struct Settings {
-    const unsigned int WIDTH = 800;
-    const unsigned int HEIGHT = 600;
+    unsigned int WINDOW_WIDTH = 800;
+    unsigned int WINDIW_HEIGHT = 600;
 
-    const float PARTICLE_SIZE = 5;
+    float PARTICLE_SIZE = 5;
 
-    const unsigned int PARTICLE_NUMBER_WIDTH = static_cast<unsigned int>(WIDTH) / PARTICLE_SIZE;
-    const unsigned int PARTICLE_NUMBER_HEIGHT = static_cast<unsigned int>(HEIGHT) / PARTICLE_SIZE;
+    unsigned int PARTICLE_NUMBER_WIDTH = static_cast<unsigned int>(WINDOW_WIDTH) / PARTICLE_SIZE;
+    unsigned int PARTICLE_NUMBER_HEIGHT = static_cast<unsigned int>(WINDIW_HEIGHT) / PARTICLE_SIZE;
 };
 
 
