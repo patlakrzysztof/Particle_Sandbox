@@ -63,14 +63,17 @@ void SandSimulation::update() {
 			const float y = static_cast<float>(col) * settings_.PARTICLE_SIZE;
 			const float size = settings_.PARTICLE_SIZE;
 
+			// traingle 1
 			vertexArray_[index+0].position = sf::Vector2f(x, y); // upper left
 			vertexArray_[index+1].position = sf::Vector2f(x + size, y); // upper right
 			vertexArray_[index+2].position = sf::Vector2f(x + size, y + size); // lower right
 
+			// traingle 2
 			vertexArray_[index+3].position = sf::Vector2f(x + size, y + size); // lower right
 			vertexArray_[index+4].position = sf::Vector2f(x, y + size); // lower left
 			vertexArray_[index+5].position = sf::Vector2f(x, y); // upper left
 
+			// coloring
 			vertexArray_[index+0].color =
 				vertexArray_[index+1].color =
 					vertexArray_[index+2].color =

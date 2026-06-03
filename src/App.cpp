@@ -14,6 +14,19 @@ void App::run()
 		{
 			if (event->is<sf::Event::Closed>())
 				window_.close();
+
+			if(const auto* mouseMoved = event->getIf<sf::Event::MouseMoved>()) {
+				mousePosition_.x = mouseMoved->position.x;
+				mousePosition_.y = mouseMoved->position.y;
+			}
+
+			if(const auto* mouseMoved = event->getIf<sf::Event::MouseButtonPressed>()) {
+				mousePressed_ = true;
+			}
+
+			if(const auto* mouseMoved = event->getIf<sf::Event::MouseButtonReleased>()) {
+				mousePressed_ = false;
+			}
 		}
 
 		window_.clear();
@@ -22,6 +35,8 @@ void App::run()
 		render();
 
 		window_.display();
+
+
 	}
 }
 
