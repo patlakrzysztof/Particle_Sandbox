@@ -23,8 +23,8 @@ void SandSimulation::update() {
     static std::uniform_int_distribution<> dist(0, 1);
 
 	// moving particles
-    for (int col = height_ - 2; col >= 0; --col) {
-       for (int row = 0; row < width_; ++row) {
+    for (int row = 0; row < height_-2; ++row) {
+       for (int col = width_; col >= 0; --col) {
 
           int i = Converter::convertFrom2DToLinear(row,col);
 
@@ -67,14 +67,14 @@ void SandSimulation::update() {
     }
 
 	// saving particles to vertexArray
-	for (int col = 0; col < height_; ++col) {
-		for (int row = 0; row < width_; ++row) {
-			Particle particle = grid_[(width_*col)+row];
+	for (int row = 0; row < height_; ++row) {
+		for (int col = 0; col < width_; ++col) {
+			Particle particle = grid_[(width_*row)+col];
 
-			const unsigned int index = ((width_*col)+row) * 6;
+			const unsigned int index = ((width_*row)+col) * 6;
 
-			const float x = static_cast<float>(row) * settings_.PARTICLE_SIZE;
-			const float y = static_cast<float>(col) * settings_.PARTICLE_SIZE;
+			const float x = static_cast<float>(col) * settings_.PARTICLE_SIZE;
+			const float y = static_cast<float>(row) * settings_.PARTICLE_SIZE;
 			const float size = settings_.PARTICLE_SIZE;
 
 			// traingle 1
@@ -89,11 +89,11 @@ void SandSimulation::update() {
 
 			// coloring
 			vertexArray_[index+0].color =
-				vertexArray_[index+1].color =
+					vertexArray_[index+1].color =
 					vertexArray_[index+2].color =
-						vertexArray_[index+3].color =
-							vertexArray_[index+4].color =
-								vertexArray_[index+5].color = getParticleColor(particle.getType());
+					vertexArray_[index+3].color =
+					vertexArray_[index+4].color =
+					vertexArray_[index+5].color = getParticleColor(particle.getType());
 		}
 	}
 
