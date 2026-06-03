@@ -14,7 +14,7 @@ public:
 		window_(sf::VideoMode({settings_.windowWidth, settings_.windowHeight}), "Particle sandbox"),
 		gridShape_(settings_.windowWidth, settings_.windowHeight, settings_.particleSize),
 		sandSimulation_(settings_), mousePressed_(false), mousePosition_({0, 0})
-	{ Converter::setSettings(settings_); window_.setFramerateLimit(60); };
+	{ Converter::setSettings(settings_); window_.setFramerateLimit(20); };
 
 	void run();
 	void update();

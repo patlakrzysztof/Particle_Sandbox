@@ -23,8 +23,8 @@ void SandSimulation::update() {
     static std::uniform_int_distribution<> dist(0, 1);
 
 	// moving particles
-    for (int col = height_ - 2; col >= 0; --col) {
-       for (int row = 0; row < width_; ++row) {
+    for (int row = height_-1; row >= 0 ; --row) {
+       for (int col = 0; col < width_; ++col) {
 
           int i = Converter::convertFrom2DToLinear(row,col);
 
@@ -41,21 +41,21 @@ void SandSimulation::update() {
                 else {
                    if (b) {
                    	// b is a random boolean, for randomizing particle fall
-                      if (row + 1 < width_ && grid_[i + width_ + 1].getType() == ParticleType::Empty) {
+                      if (col + 1 < width_ && grid_[i + width_ + 1].getType() == ParticleType::Empty) {
                          grid_[i].setType(ParticleType::Empty);
                          grid_[i + width_ + 1].setType(ParticleType::Sand);
                       } // falling to the left
-                      else if (row - 1 >= 0 && grid_[i + width_ - 1].getType() == ParticleType::Empty) {
+                      else if (col - 1 >= 0 && grid_[i + width_ - 1].getType() == ParticleType::Empty) {
                          grid_[i].setType(ParticleType::Empty);
                          grid_[i + width_ - 1].setType(ParticleType::Sand);
                       }
                    } else {
                    		// falling to the left
-                      if (row - 1 >= 0 && grid_[i + width_ - 1].getType() == ParticleType::Empty) {
+                      if (col - 1 >= 0 && grid_[i + width_ - 1].getType() == ParticleType::Empty) {
                          grid_[i].setType(ParticleType::Empty);
                          grid_[i + width_ - 1].setType(ParticleType::Sand);
                       } // falling to the right
-                      else if (row + 1 < width_ && grid_[i + width_ + 1].getType() == ParticleType::Empty) {
+                      else if (col + 1 < width_ && grid_[i + width_ + 1].getType() == ParticleType::Empty) {
                          grid_[i].setType(ParticleType::Empty);
                          grid_[i + width_ + 1].setType(ParticleType::Sand);
                       }
@@ -67,14 +67,14 @@ void SandSimulation::update() {
     }
 
 	// saving particles to vertexArray
-	for (int col = 0; col < height_; ++col) {
-		for (int row = 0; row < width_; ++row) {
-			Particle particle = grid_[(width_*col)+row];
+	for (int row = 0; row < height_; ++row) {
+		for (int col = 0; col < width_; ++col) {
+			Particle particle = grid_[(width_*row)+col];
 
-			const unsigned int index = ((width_*col)+row) * 6;
+			const unsigned int index = ((width_*row)+col) * 6;
 
-			const float x = static_cast<float>(row) * settings_.particleSize;
-			const float y = static_cast<float>(col) * settings_.particleSize;
+			const float x = static_cast<float>(col) * settings_.particleSize;
+			const float y = static_cast<float>(row) * settings_.particleSize;
 			const float size = settings_.particleSize;
 
 			// traingle 1

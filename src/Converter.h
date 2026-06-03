@@ -13,7 +13,7 @@ public:
     static void setSettings(const Settings& settings) {
         settings_=settings;
     }
-    static int convertFrom2DToLinear(int row, int col) { return row+col*settings_.particleNumberWidth();}
+    static int convertFrom2DToLinear(int row, int col) { return col+row*settings_.particleNumberWidth();}
     static int convertFromWindowSize2DToLinear(int row, int col) { return (row/settings_.particleSize)+(col/settings_.particleSize)*settings_.particleNumberWidth();}
 
 private:
