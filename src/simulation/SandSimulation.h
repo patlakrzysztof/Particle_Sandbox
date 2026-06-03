@@ -21,6 +21,7 @@ public:
 	void setParticle(int x, int y, Particle particle){ grid_[x + y * width_] = particle;};
 	std::vector<Particle> getGrid(){ return grid_;};
 	bool isInside(const int x, const int y) const;
+	void clear();
 
 	void update();
 private:
