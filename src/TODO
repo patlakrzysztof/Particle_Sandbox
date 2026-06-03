@@ -1,0 +1,11 @@
+Brush sie buguje na pełnym ekranie
+
+Główną klasę Simulation po której będzie dziedziczyć SandSimulation
+
+Wybieranie brushy
+
+Usuwanie particli (np prawym przyciskiem myszy)
+
+Komentarze ;)
+
+Nowe particle: woda, ogień, gaz

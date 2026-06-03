@@ -15,7 +15,7 @@ struct Settings {
 
     unsigned int HOVER_BLOCK_RADIUS = 5;
 
-    float PARTICLE_SIZE = 5;
+    float PARTICLE_SIZE = 3;
 
     unsigned int PARTICLE_NUMBER_WIDTH = static_cast<unsigned int>(WINDOW_WIDTH) / PARTICLE_SIZE;
     unsigned int PARTICLE_NUMBER_HEIGHT = static_cast<unsigned int>(WINDOW_HEIGHT) / PARTICLE_SIZE;
