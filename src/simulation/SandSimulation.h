@@ -3,18 +3,20 @@
 #include <vector>
 #include "Particle.h"
 #include "../settings/Settings.h"
+#include <random>
 
 #include "SFML/Graphics.hpp"
 
 class SandSimulation{
 public:
-
 	SandSimulation(const Settings& settings) :
-		width_(settings.particleNumberWidth()), height_(settings.particleNumberHeight()),
-		grid_(width_ * height_, Particle(ParticleType::Empty)), settings_(settings),
-		newGrid_(width_ * height_, Particle(ParticleType::Empty)) {
-		// vertexArray_.setPrimitiveType(sf::PrimitiveType::Triangles);
-		// vertexArray_.resize(width_ * height_ * 6);
+		width_(settings.particleNumberWidth()),
+		height_(settings.particleNumberHeight()),
+		grid_(width_ * height_, Particle(ParticleType::Empty)),
+		settings_(settings),
+		newGrid_(width_ * height_, Particle(ParticleType::Empty)),
+		engine_(std::random_device{}()),
+		dist_(0, 1){
 	};
 
 	Particle& getParticle(int x, int y){ return grid_[x + y * width_];};
@@ -23,11 +25,20 @@ public:
 	bool isInside(const int x, const int y) const;
 
 	void update();
+
+	void updateSand(int row, int col);
+	void updateWood(int row, int col);
+	void updateWater(int row, int col);
+	void updateGas(int row, int col);
+
 private:
 	const unsigned int width_;
 	const unsigned int height_;
 	const Settings settings_;
 	std::vector<Particle> grid_;
 	std::vector<Particle> newGrid_;
+
+	std::default_random_engine engine_;
+	std::uniform_int_distribution<> dist_;
 
 };
