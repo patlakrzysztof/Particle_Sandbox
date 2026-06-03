@@ -11,14 +11,18 @@ bool SandSimulation::isInside(const int x, const int y) const {
 	return false;
 }
 
+void SandSimulation::clear() {
+	for (int i=0; i<width_*height_; i++) {
+		grid_[i].setType(ParticleType::Empty);
+	}
+}
+
 void SandSimulation::update() {
 	newGrid_ = grid_;
 
 	newGrid_[width_/2] = Particle(ParticleType::Sand);
 
-	newGrid_[Converter::convertFrom2DToLinear(height_/2,width_/2)] = Particle(ParticleType::Wood);
-	newGrid_[Converter::convertFrom2DToLinear(height_/2,width_/2+1)] = Particle(ParticleType::Wood);
-	newGrid_[Converter::convertFrom2DToLinear(height_/2,width_/2-1)] = Particle(ParticleType::Wood);
+
 
 	// moving particles
 	for (int row = height_-1; row >= 0 ; --row) {

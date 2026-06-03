@@ -16,9 +16,12 @@ void App::run()
 				window_.close();
 
 			if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) {
-				if (keyPressed->code == sf::Keyboard::Key::R) {
+				if (keyPressed->code == sf::Keyboard::Key::Space) {
 					settings_.nextBrush();
 					std::cout << settings_.iBrush << '\n';
+				}
+				if (keyPressed->code == sf::Keyboard::Key::R) {
+					sandSimulation_.clear();
 				}
 			}
 
@@ -57,6 +60,7 @@ void App::run()
 				sandSimulation_.setParticle(vec.x, vec.y, ParticleType::Empty);
 			}
 		}
+
 		prev.clear();
 
 		// brush
@@ -85,6 +89,11 @@ void App::run()
 					sandSimulation_.getParticle(new_x, new_y).getType() == ParticleType::Empty)
 				{
 					sandSimulation_.setParticle(new_x, new_y, settings_.brushTypes[settings_.iBrush]);
+				}
+
+				if (rightMousePressed_ &&
+					sandSimulation_.getParticle(new_x, new_y).getType() != ParticleType::Empty) {
+					sandSimulation_.setParticle(new_x, new_y, ParticleType::Empty);
 				}
 			}
 		}
