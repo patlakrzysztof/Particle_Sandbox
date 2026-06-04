@@ -48,34 +48,42 @@ void SandSimulation::update() {
 	grid_ = newGrid_;
 }
 
+bool SandSimulation::canMoveTo(int index) {
+	return (grid_[index].getType() == ParticleType::Empty ||
+				grid_[index].getType() == ParticleType::Hovered) &&
+			   (newGrid_[index].getType() == ParticleType::Empty ||
+				newGrid_[index].getType() == ParticleType::Hovered);
+}
+
+
 void SandSimulation::updateSand(int row, int col) {
 	int i = Utils::convertFrom2DToLinear(row,col);
 	bool b = dist_(engine_);
 
 	if (i + width_ < width_ * height_) {
 		// falling directly down
-		if (grid_[i + width_].getType() == ParticleType::Empty || grid_[i + width_].getType() == ParticleType::Hovered) {
+		if (canMoveTo(i+width_)) {
 			newGrid_[i].setType(ParticleType::Empty);
 			newGrid_[i + width_].setType(ParticleType::Sand);
 		}
 		else {
 			if (b) {
 				// b is a random boolean, for randomizing particle fall
-				if (col + 1 < width_ && grid_[i + width_ + 1].getType() == ParticleType::Empty || grid_[i + width_ + 1].getType() == ParticleType::Hovered) {
+				if (col + 1 < width_ && canMoveTo(i+width_+1)) {
 					newGrid_[i].setType(ParticleType::Empty);
 					newGrid_[i + width_ + 1].setType(ParticleType::Sand);
 				} // falling to the left
-				else if (col - 1 >= 0 && grid_[i + width_ - 1].getType() == ParticleType::Empty || grid_[i + width_ - 1].getType() == ParticleType::Hovered) {
+				else if (col - 1 >= 0 && canMoveTo(i+width_-1)) {
 					newGrid_[i].setType(ParticleType::Empty);
 					newGrid_[i + width_ - 1].setType(ParticleType::Sand);
 				}
 			} else {
 				// falling to the left
-				if (col - 1 >= 0 && grid_[i + width_ - 1].getType() == ParticleType::Empty || grid_[i + width_ - 1].getType() == ParticleType::Hovered) {
+				if (col - 1 >= 0 && canMoveTo(i+width_-1)) {
 					newGrid_[i].setType(ParticleType::Empty);
 					newGrid_[i + width_ - 1].setType(ParticleType::Sand);
 				} // falling to the right
-				else if (col + 1 < width_ && grid_[i + width_ + 1].getType() == ParticleType::Empty || grid_[i + width_ + 1].getType() == ParticleType::Hovered) {
+				else if (col + 1 < width_ && canMoveTo(i+width_+1)) {
 					newGrid_[i].setType(ParticleType::Empty);
 					newGrid_[i + width_ + 1].setType(ParticleType::Sand);
 				}
@@ -88,6 +96,65 @@ void SandSimulation::updateWood(int row, int col) {
 }
 
 void SandSimulation::updateWater(int row, int col) {
+	int i = Utils::convertFrom2DToLinear(row,col);
+	bool b = dist_(engine_);
+
+	if (i + width_ < width_ * height_) {
+
+		// falling directly down
+		if (canMoveTo(i+width_)) {
+			newGrid_[i].setType(ParticleType::Empty);
+			newGrid_[i + width_].setType(ParticleType::Water);
+		}
+		else if ((col + 1 < width_ && canMoveTo(i+width_+1)) || (col - 1 >= 0 && canMoveTo(i+width_-1))) {
+			//falling to the side if empty place somewhere
+			if (b) {
+				// b is a random boolean, for randomizing particle fall
+				if (col + 1 < width_ && canMoveTo(i+width_+1)) {
+					newGrid_[i].setType(ParticleType::Empty);
+					newGrid_[i + width_ + 1].setType(ParticleType::Water);
+				} // falling to the left
+				else if (col - 1 >= 0 && canMoveTo(i+width_-1)) {
+					newGrid_[i].setType(ParticleType::Empty);
+					newGrid_[i + width_ - 1].setType(ParticleType::Water);
+				}
+			} else {
+				// falling to the left
+				if (col - 1 >= 0 && canMoveTo(i+width_-1)) {
+					newGrid_[i].setType(ParticleType::Empty);
+					newGrid_[i + width_ - 1].setType(ParticleType::Water);
+				} // falling to the right
+				else if (col + 1 < width_ && canMoveTo(i+width_+1)) {
+					newGrid_[i].setType(ParticleType::Empty);
+					newGrid_[i + width_ + 1].setType(ParticleType::Water);
+				}
+			}
+		}else {
+			//particle has solid ground now
+			if (b) {
+				// b is a random boolean, for randomizing particle direction
+				// moving to the right
+				if (col + 1 < width_ && canMoveTo(i+1)) {
+					newGrid_[i].setType(ParticleType::Empty);
+					newGrid_[i + 1].setType(ParticleType::Water);
+				} // moving to the left
+				else if (col - 1 >= 0 && canMoveTo(i-1)) {
+					newGrid_[i].setType(ParticleType::Empty);
+					newGrid_[i - 1].setType(ParticleType::Water);
+				}
+			} else {
+				// moving to the left
+				if (col - 1 >= 0 && canMoveTo(i-1)) {
+					newGrid_[i].setType(ParticleType::Empty);
+					newGrid_[i - 1].setType(ParticleType::Water);
+				} // moving to the right
+				else if (col + 1 < width_ && canMoveTo(i+1)) {
+					newGrid_[i].setType(ParticleType::Empty);
+					newGrid_[i + 1].setType(ParticleType::Water);
+				}
+			}
+		}
+	}
 }
 
 void SandSimulation::updateGas(int row, int col) {

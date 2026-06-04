@@ -20,14 +20,13 @@ struct Settings {
     [[nodiscard]] unsigned int particleNumberWidth() const {return windowWidth / particleSize;}
     [[nodiscard]] unsigned int particleNumberHeight() const {return windowHeight / particleSize;}
 
-    std::vector<ParticleType> brushTypes{ParticleType::Sand, ParticleType::Wood, ParticleType::Gas};
+    std::vector<ParticleType> brushTypes{ParticleType::Sand, ParticleType::Wood, ParticleType::Water, ParticleType::Gas};
 
     int iBrush = 0;
 
     [[nodiscard]] ParticleType getBrushParticleType() const {return brushTypes[iBrush];}
     void nextBrush() {
         (++iBrush)%=brushTypes.size();
-
     }
 };
 
