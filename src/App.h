@@ -7,7 +7,7 @@
 #include <iostream>
 #include <math.h>
 
-#include "utils/Converter.h"
+#include "utils/Utils.h"
 
 class App {
 public:
@@ -19,7 +19,7 @@ public:
 		leftMousePressed_(false),
 		rightMousePressed_(false),
 		mousePosition_({0, 0})
-	{ Converter::setSettings(settings_); window_.setFramerateLimit(60); };
+	{ Utils::setSettings(settings_); window_.setFramerateLimit(settings_.fps); };
 
 	void run();
 	void update();

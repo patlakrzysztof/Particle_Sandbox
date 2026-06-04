@@ -16,15 +16,15 @@ add_executable(main src/main.cpp src/App.cpp "src/App.h" "src/simulation/SandSim
         src/settings/Settings.h
         src/UI/GridShape.h
         src/UI/GridShape.cpp
-        src/utils/Converter.cpp
-        src/utils/Converter.h
-        src/utils/Converter.h
-        src/utils/Converter.cpp
+        src/utils/Utils.cpp
+        src/utils/Utils.h
+        src/utils/Utils.h
+        src/utils/Utils.cpp
         src/UI/SimulationImage.cpp
         src/UI/SimulationImage.h
 )
 
-target_compile_features(main PRIVATE cxx_std_17)
+target_compile_features(main PRIVATE cxx_std_20)
 target_link_libraries(main PRIVATE SFML::Graphics)
 
 set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT main)

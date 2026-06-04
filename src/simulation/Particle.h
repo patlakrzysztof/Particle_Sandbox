@@ -19,6 +19,8 @@ inline sf::Color getParticleColor(ParticleType particle) {
 			return {139, 69, 19};
 		case ParticleType::Hovered:
 			return {30, 30, 30};
+		case ParticleType::Gas:
+			return {80, 80, 80};
 		default:
 			return {0, 0, 0};
 	}

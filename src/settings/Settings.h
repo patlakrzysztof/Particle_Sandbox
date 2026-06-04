@@ -13,12 +13,14 @@ struct Settings {
     unsigned int windowWidth = 800;
     unsigned int windowHeight = 600;
     unsigned int hoverRadius = 5;
-    unsigned int particleSize = 5;
+    unsigned int particleSize = 2;
+
+    unsigned int fps = 60;
 
     [[nodiscard]] unsigned int particleNumberWidth() const {return windowWidth / particleSize;}
     [[nodiscard]] unsigned int particleNumberHeight() const {return windowHeight / particleSize;}
 
-    std::vector<ParticleType> brushTypes{ParticleType::Sand, ParticleType::Wood};
+    std::vector<ParticleType> brushTypes{ParticleType::Sand, ParticleType::Wood, ParticleType::Gas};
 
     int iBrush = 0;
 

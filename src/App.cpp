@@ -115,7 +115,9 @@ void App::update() {
 
 void App::render() {
 	window_.draw(simulationImage_);
-	window_.draw(gridShape_);
+
+	if (settings_.particleSize >= 3)
+		window_.draw(gridShape_);
 }
 
 

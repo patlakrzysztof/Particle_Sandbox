@@ -4,6 +4,7 @@
 #include "Particle.h"
 #include "../settings/Settings.h"
 #include <random>
+#include <algorithm>
 
 #include "SFML/Graphics.hpp"
 

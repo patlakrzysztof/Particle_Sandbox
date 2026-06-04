@@ -3,7 +3,7 @@
 #include <functional>
 #include <random>
 
-#include "../utils/Converter.h"
+#include "../utils/Utils.h"
 
 bool SandSimulation::isInside(const int x, const int y) const {
 	if (0 <= x && x < settings_.particleNumberWidth() && 0 <= y && y < settings_.particleNumberHeight())
@@ -22,12 +22,10 @@ void SandSimulation::update() {
 
 	newGrid_[width_/2] = Particle(ParticleType::Sand);
 
-
-
 	// moving particles
 	for (int row = height_-1; row >= 0 ; --row) {
 		for (int col = 0; col < width_; ++col) {
-			int i = Converter::convertFrom2DToLinear(row,col);
+			int i = Utils::convertFrom2DToLinear(row,col);
 
 			switch (grid_[i].getType()) {
 				case ParticleType::Sand:
@@ -51,7 +49,7 @@ void SandSimulation::update() {
 }
 
 void SandSimulation::updateSand(int row, int col) {
-	int i = Converter::convertFrom2DToLinear(row,col);
+	int i = Utils::convertFrom2DToLinear(row,col);
 	bool b = dist_(engine_);
 
 	if (i + width_ < width_ * height_) {
@@ -93,4 +91,28 @@ void SandSimulation::updateWater(int row, int col) {
 }
 
 void SandSimulation::updateGas(int row, int col) {
+
+	int curr = Utils::convertFrom2DToLinear(row, col);
+
+	std::vector<sf::Vector2i> moves{
+		sf::Vector2i(row+1, col),
+		sf::Vector2i(row-1, col+1),
+		sf::Vector2i(row-1, col-1),
+		sf::Vector2i(row, col-1),
+		sf::Vector2i(row, col+1)};
+
+	std::erase_if(moves, [this](const sf::Vector2i& pos) {
+		return !(Utils::inBounds(pos.x, pos.y) &&
+			grid_[Utils::convertFrom2DToLinear(pos.x, pos.y)].getType() == ParticleType::Empty &&
+				newGrid_[Utils::convertFrom2DToLinear(pos.x, pos.y)].getType() == ParticleType::Empty);
+	});
+
+	if (moves.empty())
+		return;
+
+	const sf::Vector2i choosen = moves[Utils::random(0, moves.size()-1)];
+	const int i = Utils::convertFrom2DToLinear(choosen.x, choosen.y);
+
+	newGrid_[curr].setType(ParticleType::Empty);
+	newGrid_[i].setType(ParticleType::Gas);
 };
