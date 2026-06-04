@@ -50,9 +50,7 @@ void SandSimulation::update() {
 
 bool SandSimulation::canMoveTo(int index) {
 	return (grid_[index].getType() == ParticleType::Empty ||
-				grid_[index].getType() == ParticleType::Hovered) &&
-			   (newGrid_[index].getType() == ParticleType::Empty ||
-				newGrid_[index].getType() == ParticleType::Hovered);
+				grid_[index].getType() == ParticleType::Hovered);
 }
 
 
