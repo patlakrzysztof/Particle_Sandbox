@@ -25,6 +25,7 @@ public:
 	std::vector<Particle> getGrid(){ return grid_;};
 	bool isInside(const int x, const int y) const;
 	bool canMoveTo(int index);
+	bool canMoveToWater(int index);
 	void clear();
 
 	void update();

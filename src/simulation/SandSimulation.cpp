@@ -22,9 +22,14 @@ void SandSimulation::update() {
 
 	newGrid_[width_/2] = Particle(ParticleType::Sand);
 
+	// random order of columns (prevent gas and water to prefer right side)
+	std::vector<int> cols(width_);
+	std::iota(cols.begin(), cols.end(), 0); //makes a col vector
+	std::shuffle(cols.begin(), cols.end(), engine_);
+
 	// moving particles
 	for (int row = height_-1; row >= 0 ; --row) {
-		for (int col = 0; col < width_; ++col) {
+		for (int col:cols) {
 			int i = Utils::convertFrom2DToLinear(row,col);
 
 			switch (grid_[i].getType()) {
@@ -51,8 +56,13 @@ void SandSimulation::update() {
 bool SandSimulation::canMoveTo(int index) {
 	return (grid_[index].getType() == ParticleType::Empty ||
 				grid_[index].getType() == ParticleType::Hovered);
-			 //   (newGrid_[index].getType() == ParticleType::Empty ||
-				// newGrid_[index].getType() == ParticleType::Hovered);
+}
+
+bool SandSimulation::canMoveToWater(int index) {
+	return (grid_[index].getType() == ParticleType::Empty ||
+				grid_[index].getType() == ParticleType::Hovered) &&
+		   (newGrid_[index].getType() == ParticleType::Empty ||
+			 newGrid_[index].getType() == ParticleType::Hovered);
 }
 
 
@@ -107,27 +117,27 @@ void SandSimulation::updateWater(int row, int col) {
 	if (i + width_ < width_ * height_) {
 
 		// falling directly down
-		if (canMoveTo(i+width_)) {
+		if (canMoveToWater(i+width_)) {
 			newGrid_[i].setType(ParticleType::Empty);
 			newGrid_[i + width_].setType(ParticleType::Water);
 		}
-		else if ((col + 1 < width_ && canMoveTo(i+width_+1)) || (col - 1 >= 0 && canMoveTo(i+width_-1))) {
+		else if ((col + 1 < width_ && canMoveToWater(i+width_+1)) || (col - 1 >= 0 && canMoveToWater(i+width_-1))) {
 			//falling to the side if empty place somewhere
 			if (b) {
 				// b is a random boolean, for randomizing particle fall
-				if (col + 1 < width_ && canMoveTo(i+width_+1)) {
+				if (col + 1 < width_ && canMoveToWater(i+width_+1)) {
 					std::swap(newGrid_[i], newGrid_[i + width_ + 1]);
 				} // falling to the left
-				else if (col - 1 >= 0 && canMoveTo(i+width_-1)) {
+				else if (col - 1 >= 0 && canMoveToWater(i+width_-1)) {
 					std::swap(newGrid_[i], newGrid_[i + width_ - 1]);
 				}
 			} else {
 				// falling to the left
-				if (col - 1 >= 0 && canMoveTo(i+width_-1)) {
+				if (col - 1 >= 0 && canMoveToWater(i+width_-1)) {
 					newGrid_[i].setType(ParticleType::Empty);
 					newGrid_[i + width_ - 1].setType(ParticleType::Water);
 				} // falling to the right
-				else if (col + 1 < width_ && canMoveTo(i+width_+1)) {
+				else if (col + 1 < width_ && canMoveToWater(i+width_+1)) {
 					newGrid_[i].setType(ParticleType::Empty);
 					newGrid_[i + width_ + 1].setType(ParticleType::Water);
 				}
@@ -137,21 +147,21 @@ void SandSimulation::updateWater(int row, int col) {
 			if (b) {
 				// b is a random boolean, for randomizing particle direction
 				// moving to the right
-				if (col + 1 < width_ && canMoveTo(i+1)) {
+				if (col + 1 < width_ && canMoveToWater(i+1)) {
 					newGrid_[i].setType(ParticleType::Empty);
 					newGrid_[i + 1].setType(ParticleType::Water);
 				} // moving to the left
-				else if (col - 1 >= 0 && canMoveTo(i-1)) {
+				else if (col - 1 >= 0 && canMoveToWater(i-1)) {
 					newGrid_[i].setType(ParticleType::Empty);
 					newGrid_[i - 1].setType(ParticleType::Water);
 				}
 			} else {
 				// moving to the left
-				if (col - 1 >= 0 && canMoveTo(i-1)) {
+				if (col - 1 >= 0 && canMoveToWater(i-1)) {
 					newGrid_[i].setType(ParticleType::Empty);
 					newGrid_[i - 1].setType(ParticleType::Water);
 				} // moving to the right
-				else if (col + 1 < width_ && canMoveTo(i+1)) {
+				else if (col + 1 < width_ && canMoveToWater(i+1)) {
 					newGrid_[i].setType(ParticleType::Empty);
 					newGrid_[i + 1].setType(ParticleType::Water);
 				}
@@ -165,7 +175,7 @@ void SandSimulation::updateGas(int row, int col) {
 	int curr = Utils::convertFrom2DToLinear(row, col);
 
 	std::vector<sf::Vector2i> moves{
-		sf::Vector2i(row+1, col),
+		sf::Vector2i(row-1, col),
 		sf::Vector2i(row-1, col+1),
 		sf::Vector2i(row-1, col-1),
 		sf::Vector2i(row, col-1),
@@ -173,8 +183,10 @@ void SandSimulation::updateGas(int row, int col) {
 
 	std::erase_if(moves, [this](const sf::Vector2i& pos) {
 		return !(Utils::inBounds(pos.x, pos.y) &&
-			grid_[Utils::convertFrom2DToLinear(pos.x, pos.y)].getType() == ParticleType::Empty &&
-				newGrid_[Utils::convertFrom2DToLinear(pos.x, pos.y)].getType() == ParticleType::Empty);
+			(grid_[Utils::convertFrom2DToLinear(pos.x, pos.y)].getType() == ParticleType::Empty ||
+			 grid_[Utils::convertFrom2DToLinear(pos.x, pos.y)].getType() == ParticleType::Hovered) &&
+			(newGrid_[Utils::convertFrom2DToLinear(pos.x, pos.y)].getType() == ParticleType::Empty ||
+			 newGrid_[Utils::convertFrom2DToLinear(pos.x, pos.y)].getType() == ParticleType::Hovered));
 	});
 
 	if (moves.empty())
