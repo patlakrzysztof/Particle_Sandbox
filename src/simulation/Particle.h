@@ -36,5 +36,8 @@ public:
 	void setType(ParticleType type) { type_ = type; };
 private:
 	ParticleType type_;
+	bool solid;
+	bool flammable;
+	int density;
 };
 

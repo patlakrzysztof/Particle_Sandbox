@@ -50,9 +50,9 @@ void SandSimulation::update() {
 
 bool SandSimulation::canMoveTo(int index) {
 	return (grid_[index].getType() == ParticleType::Empty ||
-				grid_[index].getType() == ParticleType::Hovered) &&
-			   (newGrid_[index].getType() == ParticleType::Empty ||
-				newGrid_[index].getType() == ParticleType::Hovered);
+				grid_[index].getType() == ParticleType::Hovered);
+			 //   (newGrid_[index].getType() == ParticleType::Empty ||
+				// newGrid_[index].getType() == ParticleType::Hovered);
 }
 
 
@@ -64,6 +64,11 @@ void SandSimulation::updateSand(int row, int col) {
 		// falling directly down
 		if (canMoveTo(i+width_)) {
 			newGrid_[i].setType(ParticleType::Empty);
+			newGrid_[i + width_].setType(ParticleType::Sand);
+
+		}
+		else if (grid_[i + width_].getType() == ParticleType::Gas) {
+			newGrid_[i].setType(ParticleType::Gas);
 			newGrid_[i + width_].setType(ParticleType::Sand);
 		}
 		else {
@@ -111,12 +116,10 @@ void SandSimulation::updateWater(int row, int col) {
 			if (b) {
 				// b is a random boolean, for randomizing particle fall
 				if (col + 1 < width_ && canMoveTo(i+width_+1)) {
-					newGrid_[i].setType(ParticleType::Empty);
-					newGrid_[i + width_ + 1].setType(ParticleType::Water);
+					std::swap(newGrid_[i], newGrid_[i + width_ + 1]);
 				} // falling to the left
 				else if (col - 1 >= 0 && canMoveTo(i+width_-1)) {
-					newGrid_[i].setType(ParticleType::Empty);
-					newGrid_[i + width_ - 1].setType(ParticleType::Water);
+					std::swap(newGrid_[i], newGrid_[i + width_ - 1]);
 				}
 			} else {
 				// falling to the left
