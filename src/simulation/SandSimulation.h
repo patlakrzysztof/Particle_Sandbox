@@ -26,6 +26,8 @@ public:
 	bool isInside(const int x, const int y) const;
 	bool canMoveTo(int index);
 	bool canMoveToWater(int index);
+	bool canMoveToSand(int index);
+	bool canMoveToGas(int row, int col);
 	void clear();
 
 	void update();
