@@ -1,7 +1,3 @@
-//
-// Created by pawel on 02.06.2026.
-//
-
 #include <SFML/Graphics.hpp>
 
 #ifndef CMAKESFMLPROJECT_GRIDSHAPE_H

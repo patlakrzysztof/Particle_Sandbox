@@ -47,6 +47,9 @@ void SandSimulation::update() {
 				case ParticleType::Gas:
 					updateGas(row, col);
 					break;
+				case ParticleType::Fire:
+					updateFire(row,col);
+					break;
 				default:
 					break;
 			}
@@ -229,3 +232,30 @@ void SandSimulation::updateGas(int row, int col) {
 	newGrid_[curr].setType(ParticleType::Empty);
 	newGrid_[i].setType(ParticleType::Gas);
 };
+
+void SandSimulation::updateFire(int row, int col) {
+	int curr = Utils::convertFrom2DToLinear(row, col);
+
+	std::vector<sf::Vector2i> moves{
+		sf::Vector2i(row+1, col),
+		sf::Vector2i(row+1, col+1),
+		sf::Vector2i(row+1, col-1),
+		sf::Vector2i(row, col-1),
+		sf::Vector2i(row, col+1)};
+
+	// dissapears when cannot move
+	if (moves.empty()) {
+		newGrid_[curr].setType(ParticleType::Empty);
+		return;
+	}
+
+	const sf::Vector2i choosen = moves[Utils::random(0, moves.size()-1)];
+	const int i = Utils::convertFrom2DToLinear(choosen.x, choosen.y);
+
+	newGrid_[curr].setType(ParticleType::Empty);
+	// for now particle dissapears, logic of hissing and making gas with water and burning wood later
+	if (grid_[i].getType()!=ParticleType::Empty) {
+		return;
+	}
+	newGrid_[i].setType(ParticleType::Fire);
+}

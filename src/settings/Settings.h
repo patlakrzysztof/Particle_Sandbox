@@ -1,6 +1,3 @@
-//
-// Created by pawel on 02.06.2026.
-//
 #pragma once
 
 #include "../simulation/Particle.h"
@@ -21,7 +18,7 @@ struct Settings {
     [[nodiscard]] unsigned int particleNumberWidth() const {return windowWidth / particleSize;}
     [[nodiscard]] unsigned int particleNumberHeight() const {return windowHeight / particleSize;}
 
-    std::vector<ParticleType> brushTypes{ParticleType::Sand, ParticleType::Wood, ParticleType::Water, ParticleType::Gas};
+    std::vector<ParticleType> brushTypes{ParticleType::Sand, ParticleType::Wood, ParticleType::Water, ParticleType::Gas,ParticleType::Fire};
 
     int iBrush = 0;
 

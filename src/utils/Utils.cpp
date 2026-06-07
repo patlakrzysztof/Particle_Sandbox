@@ -1,7 +1,3 @@
-//
-// Created by krzpa on 3.06.2026.
-//
-
 #include "Utils.h"
 
 int Utils::random(const int a, const int b) {

@@ -4,8 +4,6 @@
 #include "simulation/SandSimulation.h"
 #include "settings/Settings.h"
 #include "UI/SimulationImage.h"
-#include <iostream>
-#include <math.h>
 
 #include "utils/Utils.h"
 

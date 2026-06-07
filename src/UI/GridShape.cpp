@@ -1,7 +1,3 @@
-//
-// Created by pawel on 02.06.2026.
-//
-
 #include "GridShape.h"
 
 #include "../../cmake-build-debug/_deps/harfbuzz-src/src/hb-number-parser.hh"

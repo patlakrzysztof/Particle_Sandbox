@@ -4,9 +4,6 @@
 #include "Particle.h"
 #include "../settings/Settings.h"
 #include <random>
-#include <algorithm>
-
-#include "SFML/Graphics.hpp"
 
 class SandSimulation{
 public:
@@ -36,6 +33,7 @@ public:
 	void updateWood(int row, int col);
 	void updateWater(int row, int col);
 	void updateGas(int row, int col);
+	void updateFire(int row, int col);
 
 private:
 	const unsigned int width_;

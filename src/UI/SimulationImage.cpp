@@ -1,7 +1,3 @@
-//
-// Created by pawel on 03.06.2026.
-//
-
 #include "SimulationImage.h"
 
 // updating vertexArray

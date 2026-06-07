@@ -1,7 +1,3 @@
-//
-// Created by krzpa on 3.06.2026.
-//
-
 #ifndef CMAKESFMLPROJECT_CONVERTER_H
 #define CMAKESFMLPROJECT_CONVERTER_H
 #include "../settings/Settings.h"

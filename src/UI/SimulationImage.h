@@ -1,7 +1,3 @@
-//
-// Created by pawel on 03.06.2026.
-//
-
 #ifndef CMAKESFMLPROJECT_SIMULATIONIMAGE_H
 #define CMAKESFMLPROJECT_SIMULATIONIMAGE_H
 #include <SFML//Graphics.hpp>
