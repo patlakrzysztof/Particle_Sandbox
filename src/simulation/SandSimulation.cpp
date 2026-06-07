@@ -20,7 +20,9 @@ void SandSimulation::clear() {
 void SandSimulation::update() {
 	newGrid_ = grid_;
 
-	newGrid_[width_/2] = Particle(ParticleType::Sand);
+	if (settings_.drippingSand) {
+		newGrid_[width_/2] = Particle(ParticleType::Sand);
+	}
 
 	// random order of columns (prevent gas and water to prefer right side)
 	std::vector<int> cols(width_);
@@ -128,6 +130,9 @@ void SandSimulation::updateWater(int row, int col) {
 	int i = Utils::convertFrom2DToLinear(row,col);
 	bool b = dist_(engine_);
 
+	// max flow to the side
+	const int maxFlow = 5;
+
 	if (i + width_ < width_ * height_) {
 
 		// falling directly down
@@ -165,9 +170,15 @@ void SandSimulation::updateWater(int row, int col) {
 			if (b) {
 				// b is a random boolean, for randomizing particle direction
 				// moving to the right
-				if (col + 1 < width_ && canMoveToWater(i+1)) {
+				int target = -1;
+				// finding max free spot to the right
+				for (int step = 1; step <= maxFlow && col + step < width_; step++) {
+					if (canMoveToWater(i + step)) target = i + step;
+					else break;
+				}
+				if (target != -1) {
 					newGrid_[i].setType(ParticleType::Empty);
-					newGrid_[i + 1].setType(ParticleType::Water);
+					newGrid_[target].setType(ParticleType::Water);
 				} // moving to the left
 				else if (col - 1 >= 0 && canMoveToWater(i-1)) {
 					newGrid_[i].setType(ParticleType::Empty);
@@ -175,9 +186,15 @@ void SandSimulation::updateWater(int row, int col) {
 				}
 			} else {
 				// moving to the left
-				if (col - 1 >= 0 && canMoveToWater(i-1)) {
+				// finding max free spot to the left
+				int target = -1;
+				for (int step = 1; step <= maxFlow && col - step >= 0; step++) {
+					if (canMoveToWater(i - step)) target = i - step;
+					else break;
+				}
+				if (target != -1) {
 					newGrid_[i].setType(ParticleType::Empty);
-					newGrid_[i - 1].setType(ParticleType::Water);
+					newGrid_[target].setType(ParticleType::Water);
 				} // moving to the right
 				else if (col + 1 < width_ && canMoveToWater(i+1)) {
 					newGrid_[i].setType(ParticleType::Empty);

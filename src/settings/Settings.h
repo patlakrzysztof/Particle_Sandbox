@@ -14,6 +14,7 @@ struct Settings {
     unsigned int windowHeight = 600;
     unsigned int hoverRadius = 5;
     unsigned int particleSize = 2;
+    bool drippingSand = false;
 
     unsigned int fps = 60;
 
