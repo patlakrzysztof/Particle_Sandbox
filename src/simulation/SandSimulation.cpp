@@ -127,6 +127,8 @@ void SandSimulation::updateSand(int row, int col) {
 }
 
 void SandSimulation::updateWood(int row, int col) {
+	int i = Utils::convertFrom2DToLinear(row,col);
+
 	std::vector<sf::Vector2i> moves{
 		sf::Vector2i(row-1, col),
 		sf::Vector2i(row-1, col+1),
@@ -138,6 +140,14 @@ void SandSimulation::updateWood(int row, int col) {
 		sf::Vector2i(row, col-1)};
 
 	//if particle of fire is by side than change to fire
+	std::erase_if(moves, [this](const sf::Vector2i& pos) {
+		return !(grid_[Utils::convertFrom2DToLinear(pos.x,pos.y)].getType()==ParticleType::Fire);
+	});
+
+	if (!moves.empty()) {
+		newGrid_[i].setType(ParticleType::Fire);
+		return;
+	}
 }
 
 void SandSimulation::updateWater(int row, int col) {
