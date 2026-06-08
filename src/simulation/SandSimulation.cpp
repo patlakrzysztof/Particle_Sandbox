@@ -127,6 +127,17 @@ void SandSimulation::updateSand(int row, int col) {
 }
 
 void SandSimulation::updateWood(int row, int col) {
+	std::vector<sf::Vector2i> moves{
+		sf::Vector2i(row-1, col),
+		sf::Vector2i(row-1, col+1),
+		sf::Vector2i(row-1, col-1),
+		sf::Vector2i(row+1, col),
+		sf::Vector2i(row+1, col+1),
+		sf::Vector2i(row+1, col-1),
+		sf::Vector2i(row, col+1),
+		sf::Vector2i(row, col-1)};
+
+	//if particle of fire is by side than change to fire
 }
 
 void SandSimulation::updateWater(int row, int col) {
@@ -243,19 +254,28 @@ void SandSimulation::updateFire(int row, int col) {
 		sf::Vector2i(row, col-1),
 		sf::Vector2i(row, col+1)};
 
-	// dissapears when cannot move
-	if (moves.empty()) {
-		newGrid_[curr].setType(ParticleType::Empty);
-		return;
-	}
-
 	const sf::Vector2i choosen = moves[Utils::random(0, moves.size()-1)];
 	const int i = Utils::convertFrom2DToLinear(choosen.x, choosen.y);
 
+	// logic of hissing and making gas with water
+	if (grid_[i].getType()==ParticleType::Water) {
+		newGrid_[curr].setType(ParticleType::Gas);
+		return;
+	}
+
 	newGrid_[curr].setType(ParticleType::Empty);
-	// for now particle dissapears, logic of hissing and making gas with water and burning wood later
+
+	// burning wood
+	if (grid_[i].getType()==ParticleType::Wood) {
+		newGrid_[i].setType(ParticleType::Fire);
+		return;
+	}
+
+	// particle dissapears on contact
 	if (grid_[i].getType()!=ParticleType::Empty) {
 		return;
 	}
+
+	// particle falls down
 	newGrid_[i].setType(ParticleType::Fire);
 }
