@@ -1,6 +1,3 @@
-//
-// Created by pawel on 02.06.2026.
-//
 #pragma once
 
 #include "../simulation/Particle.h"
@@ -14,13 +11,14 @@ struct Settings {
     unsigned int windowHeight = 600;
     unsigned int hoverRadius = 5;
     unsigned int particleSize = 2;
+    bool drippingSand = false;
 
     unsigned int fps = 60;
 
     [[nodiscard]] unsigned int particleNumberWidth() const {return windowWidth / particleSize;}
     [[nodiscard]] unsigned int particleNumberHeight() const {return windowHeight / particleSize;}
 
-    std::vector<ParticleType> brushTypes{ParticleType::Sand, ParticleType::Wood, ParticleType::Water, ParticleType::Gas};
+    std::vector<ParticleType> brushTypes{ParticleType::Sand, ParticleType::Wood, ParticleType::Water, ParticleType::Gas,ParticleType::Fire};
 
     int iBrush = 0;
 

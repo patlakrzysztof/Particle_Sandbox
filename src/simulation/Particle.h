@@ -10,7 +10,8 @@ enum class ParticleType {
 	Wood,
 	Hovered,
 	Water,
-	Gas
+	Gas,
+	Fire
 };
 
 inline sf::Color getParticleColor(ParticleType particle) {
@@ -25,6 +26,8 @@ inline sf::Color getParticleColor(ParticleType particle) {
 			return {30, 30, 30};
 		case ParticleType::Gas:
 			return {80, 80, 80};
+		case ParticleType::Fire:
+			return {255, 0, 0};
 		default:
 			return {0, 0, 0};
 	}

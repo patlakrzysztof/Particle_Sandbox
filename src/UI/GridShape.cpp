@@ -1,7 +1,3 @@
-//
-// Created by pawel on 02.06.2026.
-//
-
 #include "GridShape.h"
 
 void GridShape::draw(sf::RenderTarget &target, sf::RenderStates states) const {
