@@ -4,8 +4,6 @@
 
 #include "GridShape.h"
 
-#include "../../cmake-build-debug/_deps/harfbuzz-src/src/hb-number-parser.hh"
-
 void GridShape::draw(sf::RenderTarget &target, sf::RenderStates states) const {
 
     sf::VertexArray vertexArray(sf::PrimitiveType::Lines);

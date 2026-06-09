@@ -24,6 +24,8 @@ struct Settings {
 
     int iBrush = 0;
 
+    ParticleType currentBrush = ParticleType::Sand;
+
     [[nodiscard]] ParticleType getBrushParticleType() const {return brushTypes[iBrush];}
     void nextBrush() {
         (++iBrush)%=brushTypes.size();
