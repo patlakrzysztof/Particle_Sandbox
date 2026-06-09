@@ -55,7 +55,8 @@ void SandSimulation::update() {
 			}
 		}
 	}
-	grid_ = newGrid_;
+
+	std::swap(grid_, newGrid_);
 }
 
 bool SandSimulation::canMoveTo(int index) {
@@ -141,7 +142,7 @@ void SandSimulation::updateWood(int row, int col) {
 
 	//if particle of fire is by side than change to fire
 	std::erase_if(moves, [this](const sf::Vector2i& pos) {
-		return !(grid_[Utils::convertFrom2DToLinear(pos.x,pos.y)].getType()==ParticleType::Fire);
+		return !(isInside(pos.y, pos.x) && (grid_[Utils::convertFrom2DToLinear(pos.x,pos.y)].getType()==ParticleType::Fire));
 	});
 
 	if (!moves.empty()) {
@@ -263,6 +264,10 @@ void SandSimulation::updateFire(int row, int col) {
 		sf::Vector2i(row+1, col-1),
 		sf::Vector2i(row, col-1),
 		sf::Vector2i(row, col+1)};
+
+	std::erase_if(moves, [this](const sf::Vector2i& pos) {
+		return !isInside(pos.y, pos.x);
+	});
 
 	const sf::Vector2i choosen = moves[Utils::random(0, moves.size()-1)];
 	const int i = Utils::convertFrom2DToLinear(choosen.x, choosen.y);

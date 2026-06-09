@@ -50,6 +50,8 @@ inline const char* getParticleName(ParticleType particle) {
 			return "Najechane";
 		case ParticleType::Gas:
 			return "Gas";
+		case ParticleType::Fire:
+			return "Ogien";
 		default:
 			return "Puste";
 	}
@@ -65,7 +67,7 @@ class Particle {
 
 public:
 	Particle(ParticleType type) :type_(type) {};
-	ParticleType getType() { return type_; };
+	ParticleType getType() const { return type_; };
 	void setType(ParticleType type) { type_ = type; };
 private:
 	ParticleType type_;

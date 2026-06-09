@@ -17,19 +17,10 @@ void App::runFrame()
 			window_.close();
 
 		if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) {
-			if (keyPressed->code == sf::Keyboard::Key::Space) {
-				settings_.nextBrush();
-				std::cout << settings_.iBrush << '\n';
-			}
 			if (keyPressed->code == sf::Keyboard::Key::R) {
 				sandSimulation_.clear();
 			}
 		}
-
-		// if(const auto* mouseMoved = event->getIf<sf::Event::MouseMoved>()) {
-		// 	mousePosition_.x = mouseMoved->position.x;
-		// 	mousePosition_.y = mouseMoved->position.y;
-		// }
 
 		mousePosition_ = sf::Mouse::getPosition(window_);
 

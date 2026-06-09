@@ -19,7 +19,8 @@ public:
 
 	Particle& getParticle(int x, int y){ return grid_[x + y * width_];};
 	void setParticle(int x, int y, Particle particle){ grid_[x + y * width_] = particle;};
-	std::vector<Particle> getGrid(){ return grid_;};
+	const std::vector<Particle>& getGrid() const { return grid_;};
+
 	bool isInside(const int x, const int y) const;
 	bool canMoveTo(int index);
 	bool canMoveToWater(int index);

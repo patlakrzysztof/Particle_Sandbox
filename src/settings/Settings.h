@@ -20,14 +20,8 @@ struct Settings {
 
     std::vector<ParticleType> brushTypes{ParticleType::Sand, ParticleType::Wood, ParticleType::Water, ParticleType::Gas,ParticleType::Fire};
 
-    int iBrush = 0;
 
     ParticleType currentBrush = ParticleType::Sand;
-
-    [[nodiscard]] ParticleType getBrushParticleType() const {return brushTypes[iBrush];}
-    void nextBrush() {
-        (++iBrush)%=brushTypes.size();
-    }
 };
 
 

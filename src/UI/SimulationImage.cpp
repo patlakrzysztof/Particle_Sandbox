@@ -1,36 +1,47 @@
 #include "SimulationImage.h"
 
-// updating vertexArray
-void SimulationImage::update(const std::vector<Particle>& grid_) {
-    for (int row = 0; row < settings_.particleNumberHeight(); ++row) {
-        for (int col = 0; col < settings_.particleNumberWidth(); ++col) {
-            Particle particle = grid_[(settings_.particleNumberWidth()*row)+col];
+// we inicialize positions
+SimulationImage::SimulationImage(const Settings& settings) : settings_(settings) {
+    vertexArray_.setPrimitiveType(sf::PrimitiveType::Triangles);
+    vertexArray_.resize(settings.particleNumberWidth() * settings_.particleNumberHeight() * 6);
 
-            const unsigned int index = ((settings_.particleNumberWidth()*row)+col) * 6;
+    const int width = settings_.particleNumberWidth();
+    const int height = settings_.particleNumberHeight();
+    const float size = settings_.particleSize;
 
-            const float x = static_cast<float>(col) * settings_.particleSize;
-            const float y = static_cast<float>(row) * settings_.particleSize;
-            const float size = settings_.particleSize;
+    #pragma omp parallel for // automaticly creates threads and splits work bettwen them
+        for (int row = 0; row < height; ++row) {
+            for (int col = 0; col < width; ++col) {
 
-            // traingle 1
-            vertexArray_[index+0].position = sf::Vector2f(x, y); // upper left
-            vertexArray_[index+1].position = sf::Vector2f(x + size, y); // upper right
-            vertexArray_[index+2].position = sf::Vector2f(x + size, y + size); // lower right
+                auto* vertices = &vertexArray_[(row * width + col) * 6];
 
-            // traingle 2
-            vertexArray_[index+3].position = sf::Vector2f(x + size, y + size); // lower right
-            vertexArray_[index+4].position = sf::Vector2f(x, y + size); // lower left
-            vertexArray_[index+5].position = sf::Vector2f(x, y); // upper left
+                const float x = col * size;
+                const float y = row * size;
 
-            // coloring
-            vertexArray_[index+0].color =
-                vertexArray_[index+1].color =
-                    vertexArray_[index+2].color =
-                        vertexArray_[index+3].color =
-                            vertexArray_[index+4].color =
-                                vertexArray_[index+5].color = getParticleColor(particle.getType());
+                auto color = getParticleColor(ParticleType::Empty);
+
+                vertices[0] = {{x, y}, color};
+                vertices[1] = {{x + size, y}, color};
+                vertices[2] = {{x + size, y + size}, color};
+                vertices[3] = {{x + size, y + size}, color};
+                vertices[4] = {{x, y + size}, color};
+                vertices[5] = {{x, y}, color};
+            }
         }
-    }
+}
+
+// updating vertexArray
+// now we only change colors
+void SimulationImage::update(const std::vector<Particle>& grid_) {
+    #pragma omp parallel for schedule(static) // automaticly creates threads and splits work bettwen them
+        for (int i = 0; i < grid_.size(); ++i)
+        {
+            auto color = getParticleColor(grid_[i].getType());
+            auto* vertices = &vertexArray_[i * 6];
+
+            for (int j = 0; j < 6; ++j)
+                vertices[j].color = color;
+        }
 }
 
 void SimulationImage::draw(sf::RenderTarget &target, sf::RenderStates states) const {

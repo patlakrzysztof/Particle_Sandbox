@@ -55,7 +55,7 @@ int main()
     int windowHeight = settings.windowHeight;
     int fps = settings.fps;
 
-    const std::vector<ParticleType> particlesToDrawInUI = {ParticleType::Sand, ParticleType::Wood, ParticleType::Water, ParticleType::Gas};
+    const std::vector<ParticleType> particlesToDrawInUI = {ParticleType::Sand, ParticleType::Wood, ParticleType::Water, ParticleType::Gas, ParticleType::Fire};
     std::vector<ParticleOption> particlePalette;
     ParticleType activeType = ParticleType::Sand;
 

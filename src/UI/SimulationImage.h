@@ -7,11 +7,7 @@
 
 class SimulationImage : public sf::Drawable{
 public:
-    SimulationImage(const Settings& settings) :
-    settings_(settings) {
-        vertexArray_.setPrimitiveType(sf::PrimitiveType::Triangles);
-        vertexArray_.resize(settings.particleNumberWidth() * settings_.particleNumberHeight() * 6);
-    };
+    SimulationImage(const Settings& settings) ;
     void update(const std::vector<Particle>& grid_);
 private:
     Settings settings_;
