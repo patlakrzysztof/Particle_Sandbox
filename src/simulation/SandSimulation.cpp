@@ -93,7 +93,7 @@ void SandSimulation::updateSand(int row, int col) {
 	if (i + width_ < width_ * height_) {
 		// falling directly down
 		if (canMoveToSand(i+width_)) {
-			newGrid_[i].setType(ParticleType::Empty);
+			newGrid_[i].setType(grid_[i + width_].getType());
 			newGrid_[i + width_].setType(ParticleType::Sand);
 
 		}
@@ -105,21 +105,21 @@ void SandSimulation::updateSand(int row, int col) {
 			if (b) {
 				// b is a random boolean, for randomizing particle fall
 				if (col + 1 < width_ && canMoveToSand(i+width_+1)) {
-					newGrid_[i].setType(ParticleType::Empty);
+					newGrid_[i].setType(grid_[i + width_ + 1].getType());
 					newGrid_[i + width_ + 1].setType(ParticleType::Sand);
 				} // falling to the left
 				else if (col - 1 >= 0 && canMoveToSand(i+width_-1)) {
-					newGrid_[i].setType(ParticleType::Empty);
+					newGrid_[i].setType(grid_[i + width_ - 1].getType());
 					newGrid_[i + width_ - 1].setType(ParticleType::Sand);
 				}
 			} else {
 				// falling to the left
 				if (col - 1 >= 0 && canMoveToSand(i+width_-1)) {
-					newGrid_[i].setType(ParticleType::Empty);
+					newGrid_[i].setType(grid_[i + width_ - 1].getType());
 					newGrid_[i + width_ - 1].setType(ParticleType::Sand);
 				} // falling to the right
 				else if (col + 1 < width_ && canMoveToSand(i+width_+1)) {
-					newGrid_[i].setType(ParticleType::Empty);
+					newGrid_[i].setType(grid_[i + width_ + 1].getType());
 					newGrid_[i + width_ + 1].setType(ParticleType::Sand);
 				}
 			}
@@ -157,13 +157,21 @@ void SandSimulation::updateWater(int row, int col) {
 
 	// max flow to the side
 	const int maxFlow = 5;
+	const int water_velocity = 3;
 
 	if (i + width_ < width_ * height_) {
-
+		// tu do poprawy
 		// falling directly down
+
 		if (canMoveToWater(i+width_)) {
+			// we travel as far as we can but < water_velocity
+			int move_i = 0;
+			while ((move_i+1) <= water_velocity && i + width_ * (move_i+1) < width_ * height_  && canMoveToWater(i+width_*(move_i+1))) {
+				move_i++;
+			}
+			if (move_i == 0) return;
 			newGrid_[i].setType(ParticleType::Empty);
-			newGrid_[i + width_].setType(ParticleType::Water);
+			newGrid_[i + width_*move_i].setType(ParticleType::Water);
 		}else if (grid_[i + width_].getType() == ParticleType::Gas) {
 			// changes to empty so that gas can move self (we have a little decrease in gas but that's okay)
 			newGrid_[i].setType(ParticleType::Empty);

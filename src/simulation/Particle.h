@@ -21,7 +21,7 @@ inline sf::Color getParticleColor(ParticleType particle) {
 		case ParticleType::Wood:
 			return {139, 69, 19};
 		case ParticleType::Water:
-			return {0, 0, 128};
+			return {173, 216, 230};
 		case ParticleType::Hovered:
 			return {30, 30, 30};
 		case ParticleType::Gas:
