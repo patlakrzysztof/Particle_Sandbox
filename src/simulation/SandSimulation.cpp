@@ -93,9 +93,14 @@ void SandSimulation::updateSand(int row, int col) {
 	if (i + width_ < width_ * height_) {
 		// falling directly down
 		if (canMoveToSand(i+width_)) {
-			newGrid_[i].setType(grid_[i + width_].getType());
-			newGrid_[i + width_].setType(ParticleType::Sand);
-
+			// switches with water
+			if (grid_[i + width_].getType()==ParticleType::Water) {
+				newGrid_[i].setType(grid_[i + width_].getType());
+				newGrid_[i + width_].setType(ParticleType::Sand);
+			}else {
+				newGrid_[i].setType(ParticleType::Empty);
+				newGrid_[i + width_].setType(ParticleType::Sand);
+			}
 		}
 		else if (grid_[i + width_].getType() == ParticleType::Gas) {
 			newGrid_[i].setType(ParticleType::Gas);
@@ -105,22 +110,46 @@ void SandSimulation::updateSand(int row, int col) {
 			if (b) {
 				// b is a random boolean, for randomizing particle fall
 				if (col + 1 < width_ && canMoveToSand(i+width_+1)) {
-					newGrid_[i].setType(grid_[i + width_ + 1].getType());
-					newGrid_[i + width_ + 1].setType(ParticleType::Sand);
+					// switches with water
+					if (grid_[i + width_+1].getType()==ParticleType::Water) {
+						newGrid_[i].setType(grid_[i + width_+1].getType());
+						newGrid_[i + width_+1].setType(ParticleType::Sand);
+					}else {
+						newGrid_[i].setType(ParticleType::Empty);
+						newGrid_[i + width_+1].setType(ParticleType::Sand);
+					}
 				} // falling to the left
 				else if (col - 1 >= 0 && canMoveToSand(i+width_-1)) {
-					newGrid_[i].setType(grid_[i + width_ - 1].getType());
-					newGrid_[i + width_ - 1].setType(ParticleType::Sand);
+					// switches with water
+					if (grid_[i + width_-1].getType()==ParticleType::Water) {
+						newGrid_[i].setType(grid_[i + width_-1].getType());
+						newGrid_[i + width_-1].setType(ParticleType::Sand);
+					}else {
+						newGrid_[i].setType(ParticleType::Empty);
+						newGrid_[i + width_-1].setType(ParticleType::Sand);
+					}
 				}
 			} else {
 				// falling to the left
 				if (col - 1 >= 0 && canMoveToSand(i+width_-1)) {
-					newGrid_[i].setType(grid_[i + width_ - 1].getType());
-					newGrid_[i + width_ - 1].setType(ParticleType::Sand);
+					// switches with water
+					if (grid_[i + width_-1].getType()==ParticleType::Water) {
+						newGrid_[i].setType(grid_[i + width_-1].getType());
+						newGrid_[i + width_-1].setType(ParticleType::Sand);
+					}else {
+						newGrid_[i].setType(ParticleType::Empty);
+						newGrid_[i + width_-1].setType(ParticleType::Sand);
+					}
 				} // falling to the right
 				else if (col + 1 < width_ && canMoveToSand(i+width_+1)) {
-					newGrid_[i].setType(grid_[i + width_ + 1].getType());
-					newGrid_[i + width_ + 1].setType(ParticleType::Sand);
+					// switches with water
+					if (grid_[i + width_+1].getType()==ParticleType::Water) {
+						newGrid_[i].setType(grid_[i + width_+1].getType());
+						newGrid_[i + width_+1].setType(ParticleType::Sand);
+					}else {
+						newGrid_[i].setType(ParticleType::Empty);
+						newGrid_[i + width_+1].setType(ParticleType::Sand);
+					}
 				}
 			}
 		}
@@ -160,9 +189,7 @@ void SandSimulation::updateWater(int row, int col) {
 	const int water_velocity = 3;
 
 	if (i + width_ < width_ * height_) {
-		// tu do poprawy
 		// falling directly down
-
 		if (canMoveToWater(i+width_)) {
 			// we travel as far as we can but < water_velocity
 			int move_i = 0;

@@ -39,7 +39,7 @@ int main()
     // Picks style
     ImGui::StyleColorsDark();
 
-    // 3. Inicjalizacja platformy i renderera pod ImGui
+    // 3. Initialization of platform and renderer for ImGui
     ImGui_ImplGlfw_InitForOpenGL(window, true);
     ImGui_ImplOpenGL3_Init("#version 330");
 
