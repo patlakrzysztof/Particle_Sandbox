@@ -322,7 +322,7 @@ void SandSimulation::updateFire(int row, int col) {
 	}
 
 	// particle dissapears on contact
-	if (grid_[i].getType()!=ParticleType::Empty) {
+	if (grid_[i].getType()!=ParticleType::Empty && grid_[i].getType()!=ParticleType::Hovered) {
 		return;
 	}
 

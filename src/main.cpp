@@ -54,6 +54,7 @@ int main()
     int windowWidth = settings.windowWidth;
     int windowHeight = settings.windowHeight;
     int fps = settings.fps;
+    bool drippingSand = settings.drippingSand;
 
     const std::vector<ParticleType> particlesToDrawInUI = {ParticleType::Sand, ParticleType::Wood, ParticleType::Water, ParticleType::Gas, ParticleType::Fire};
     std::vector<ParticleOption> particlePalette;
@@ -88,6 +89,7 @@ int main()
             if (ImGui::SliderInt("Wielkosc Elementu", &particleSize, 1, 20)) {
                 settings.particleSize = particleSize;
             }
+            ImGui::Text("Dla wielkosci elementu mniejszego od 3 siatka nie bedzie rysowana");
             if (ImGui::SliderInt("Szerokosc Okna", &windowWidth, 200, 1280)) {
                 settings.windowWidth = windowWidth;
             }
@@ -109,7 +111,10 @@ int main()
                 app->setFps(fps);
             }
 
-            ImGui::Checkbox("Pokaz siatke", &app->getGridState());
+            //if (&particleSize>=3) {
+                ImGui::Checkbox("Pokaz siatke", &app->getGridState());
+            //}
+            ImGui::Checkbox("Spadajacy piasek",&app->getDrippingSandState());
             ImGui::Checkbox("Zatrzymaj symulacje", &app->getRunState());
 
             ImGui::Text("Wybierz typ czasteczki:");

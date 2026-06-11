@@ -35,6 +35,7 @@ public:
 	void start() {run_ = true;}
 	bool& getRunState() {return run_;}
 	bool& getGridState() {return showGrid_;}
+	bool& getDrippingSandState() {return settings_.drippingSand;}
 
 	void setFps(int fps) {window_.setFramerateLimit(fps);}
 	void setBrush(ParticleType particleType) {settings_.currentBrush = particleType;}

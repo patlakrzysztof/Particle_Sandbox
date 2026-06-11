@@ -7,7 +7,7 @@
 
 class SandSimulation{
 public:
-	SandSimulation(const Settings& settings) :
+	SandSimulation(Settings& settings) :
 		width_(settings.particleNumberWidth()),
 		height_(settings.particleNumberHeight()),
 		grid_(width_ * height_, Particle(ParticleType::Empty)),
@@ -39,7 +39,7 @@ public:
 private:
 	const unsigned int width_;
 	const unsigned int height_;
-	const Settings settings_;
+	Settings& settings_;
 	std::vector<Particle> grid_;
 	std::vector<Particle> newGrid_;
 
