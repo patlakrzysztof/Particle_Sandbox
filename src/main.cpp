@@ -111,9 +111,9 @@ int main()
                 app->setFps(fps);
             }
 
-            //if (&particleSize>=3) {
+            if (settings.particleSize>=3) {
                 ImGui::Checkbox("Pokaz siatke", &app->getGridState());
-            //}
+            }
             ImGui::Checkbox("Spadajacy piasek",&app->getDrippingSandState());
             ImGui::Checkbox("Zatrzymaj symulacje", &app->getRunState());
 

@@ -65,9 +65,9 @@ bool SandSimulation::canMoveTo(int index) {
 }
 
 bool SandSimulation::canMoveToSand(int index) {
-	return (grid_[index].getType() == ParticleType::Empty ||
-				grid_[index].getType() == ParticleType::Hovered)||
-					grid_[index].getType() == ParticleType::Water;
+	return (newGrid_[index].getType() == ParticleType::Empty ||
+			newGrid_[index].getType() == ParticleType::Hovered ||
+			newGrid_[index].getType() == ParticleType::Water);
 }
 
 bool SandSimulation::canMoveToGas(int row, int col) {
@@ -94,8 +94,8 @@ void SandSimulation::updateSand(int row, int col) {
 		// falling directly down
 		if (canMoveToSand(i+width_)) {
 			// switches with water
-			if (grid_[i + width_].getType()==ParticleType::Water) {
-				newGrid_[i].setType(grid_[i + width_].getType());
+			if (newGrid_[i + width_].getType()==ParticleType::Water) {
+				newGrid_[i].setType(ParticleType::Water);
 				newGrid_[i + width_].setType(ParticleType::Sand);
 			}else {
 				newGrid_[i].setType(ParticleType::Empty);
@@ -111,8 +111,8 @@ void SandSimulation::updateSand(int row, int col) {
 				// b is a random boolean, for randomizing particle fall
 				if (col + 1 < width_ && canMoveToSand(i+width_+1)) {
 					// switches with water
-					if (grid_[i + width_+1].getType()==ParticleType::Water) {
-						newGrid_[i].setType(grid_[i + width_+1].getType());
+					if (newGrid_[i + width_+1].getType()==ParticleType::Water) {
+						newGrid_[i].setType(ParticleType::Water);
 						newGrid_[i + width_+1].setType(ParticleType::Sand);
 					}else {
 						newGrid_[i].setType(ParticleType::Empty);
@@ -121,8 +121,8 @@ void SandSimulation::updateSand(int row, int col) {
 				} // falling to the left
 				else if (col - 1 >= 0 && canMoveToSand(i+width_-1)) {
 					// switches with water
-					if (grid_[i + width_-1].getType()==ParticleType::Water) {
-						newGrid_[i].setType(grid_[i + width_-1].getType());
+					if (newGrid_[i + width_-1].getType()==ParticleType::Water) {
+						newGrid_[i].setType(ParticleType::Water);
 						newGrid_[i + width_-1].setType(ParticleType::Sand);
 					}else {
 						newGrid_[i].setType(ParticleType::Empty);
@@ -133,8 +133,8 @@ void SandSimulation::updateSand(int row, int col) {
 				// falling to the left
 				if (col - 1 >= 0 && canMoveToSand(i+width_-1)) {
 					// switches with water
-					if (grid_[i + width_-1].getType()==ParticleType::Water) {
-						newGrid_[i].setType(grid_[i + width_-1].getType());
+					if (newGrid_[i + width_-1].getType()==ParticleType::Water) {
+						newGrid_[i].setType(ParticleType::Water);
 						newGrid_[i + width_-1].setType(ParticleType::Sand);
 					}else {
 						newGrid_[i].setType(ParticleType::Empty);
@@ -143,8 +143,8 @@ void SandSimulation::updateSand(int row, int col) {
 				} // falling to the right
 				else if (col + 1 < width_ && canMoveToSand(i+width_+1)) {
 					// switches with water
-					if (grid_[i + width_+1].getType()==ParticleType::Water) {
-						newGrid_[i].setType(grid_[i + width_+1].getType());
+					if (newGrid_[i + width_+1].getType()==ParticleType::Water) {
+						newGrid_[i].setType(ParticleType::Water);
 						newGrid_[i + width_+1].setType(ParticleType::Sand);
 					}else {
 						newGrid_[i].setType(ParticleType::Empty);
@@ -209,10 +209,18 @@ void SandSimulation::updateWater(int row, int col) {
 			if (b) {
 				// b is a random boolean, for randomizing particle fall
 				if (col + 1 < width_ && canMoveToWater(i+width_+1)) {
-					std::swap(newGrid_[i], newGrid_[i + width_ + 1]);
+					if (newGrid_[i + width_ + 1].getType()==ParticleType::Hovered || grid_[i+width_ + 1].getType()==ParticleType::Hovered) {
+						newGrid_[i+width_+1].setType(ParticleType::Water);
+					}else {
+						std::swap(newGrid_[i], newGrid_[i + width_ + 1]);
+					}
 				} // falling to the left
 				else if (col - 1 >= 0 && canMoveToWater(i+width_-1)) {
-					std::swap(newGrid_[i], newGrid_[i + width_ - 1]);
+					if (newGrid_[i + width_ - 1].getType()==ParticleType::Hovered || grid_[i+width_ - 1].getType()==ParticleType::Hovered) {
+						newGrid_[i+width_-1].setType(ParticleType::Water);
+					}else {
+						std::swap(newGrid_[i], newGrid_[i + width_ - 1]);
+					}
 				}
 			} else {
 				// falling to the left
