@@ -136,6 +136,14 @@ Projekt stanowi **znaczące rozwinięcie koncepcji symulatora piasku** z dodatko
 
 ### Uruchamianie Aplikacji
 
+Skonfigurować projekt z CMake
+
+Zbuildować projekt z CMake
+
+Uruchomić projekt
+
+lub alternatywnie
+
 Uruchomić konfigurację main w CLion
 
 ### Sterowanie
