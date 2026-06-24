@@ -134,18 +134,6 @@ Projekt stanowi **znaczące rozwinięcie koncepcji symulatora piasku** z dodatko
 
 ##  Instrukcja Obsługi
 
-### Uruchamianie Aplikacji
-
-Skonfigurować projekt z CMake
-
-Zbuildować projekt z CMake
-
-Uruchomić projekt
-
-lub alternatywnie
-
-Uruchomić konfigurację main w CLion
-
 ### Sterowanie
 
 | Akcja             | Przycisk              | Efekt                            |
@@ -429,17 +417,6 @@ if (!glfwInit()) { ... }
 - **Moduły**: 5 (`simulation`, `UI`, `settings`, `utils`, główny)
 - **Biblioteki zewnętrzne**: 4
 - **Funkcje**: ~40+
-
-### Przewidywana Ocena
-
-Projekt spełnia **wszystkie** wymagania i powinien uzyskać **wysoką ocenę** dzięki:
-
--  Kompletności (od uruchamiania do zamknięcia)
--  Wkładowi własnemu (zaawansowana fizyka, rozszerzenia)
--  Bibliotekom (SFML + ImGui + GLFW + OpenGL)
--  Dokumentacji (ten README)
--  Jakości kodu (profesjonalne standardy)
--  Przejrzystości użycia AI
 
 ---
 
