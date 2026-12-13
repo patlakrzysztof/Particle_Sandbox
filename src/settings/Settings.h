@@ -1,28 +1,14 @@
 #pragma once
 
-#include "../simulation/Particle.h"
-
-#ifndef CMAKESFMLPROJECT_SETTINGS_H
-#define CMAKESFMLPROJECT_SETTINGS_H
-
-
+// World settings. Changing them means rebuilding the world, so the UI edits a copy and applies it
+// with a button. Everything that can change while the simulation runs lives in App.
 struct Settings {
-    unsigned int windowWidth = 800;
-    unsigned int windowHeight = 600;
-    unsigned int hoverRadius = 5;
-    unsigned int particleSize = 2;
-    bool drippingSand = false;
+    int worldWidth = 960;  // simulation area in pixels
+    int worldHeight = 720;
+    int particleSize = 3;  // pixels per particle
 
-    unsigned int fps = 60;
+    int gridWidth() const { return worldWidth / particleSize; }
+    int gridHeight() const { return worldHeight / particleSize; }
 
-    [[nodiscard]] unsigned int particleNumberWidth() const {return windowWidth / particleSize;}
-    [[nodiscard]] unsigned int particleNumberHeight() const {return windowHeight / particleSize;}
-
-    std::vector<ParticleType> brushTypes{ParticleType::Sand, ParticleType::Wood, ParticleType::Water, ParticleType::Gas,ParticleType::Fire};
-
-
-    ParticleType currentBrush = ParticleType::Sand;
+    bool operator==(const Settings&) const = default;
 };
-
-
-#endif //CMAKESFMLPROJECT_SETTINGS_H

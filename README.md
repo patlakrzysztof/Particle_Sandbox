@@ -9,265 +9,260 @@
 
 ## 📋 Spis Treści
 
-1. [Opis Projektu](#-opis-projektu)
-2. [Spójność i Kompletność](#-spójność-i-kompletność)
-3. [Wkład Własny](#-wkład-własny)
-4. [Wymagania Techniczne](#-wymagania-techniczne)
-5. [Instrukcja Obsługi](#-instrukcja-obsługi)
-6. [Architektura i Struktura Kodu](#-architektura-i-struktura-kodu)
-7. [Biblioteki Niestandardowe](#-biblioteki-niestandardowe)
-8. [Użycie AI](#-użycie-ai)
-9. [Instrukcja Instalacji](#-instrukcja-instalacji)
-10. [Jakość Kodu](#-jakość-kodu)
+1. [Opis Projektu](#opis-projektu)
+2. [Spójność i Kompletność](#spójność-i-kompletność)
+3. [Wkład Własny](#wkład-własny)
+4. [Wymagania Techniczne](#wymagania-techniczne)
+5. [Instrukcja Obsługi](#instrukcja-obsługi)
+6. [Architektura i Struktura Kodu](#architektura-i-struktura-kodu)
+7. [Biblioteki Niestandardowe](#biblioteki-niestandardowe)
+8. [Użycie AI](#użycie-ai)
+9. [Instrukcja Instalacji](#instrukcja-instalacji)
+10. [Jakość Kodu](#jakość-kodu)
 
 ---
 
 ## Opis Projektu
 
-**Particle Sandbox Simulator** to interaktywna aplikacja demonstracyjna 
-będąca symulatorem cząsteczek z zaawansowaną fizyką. 
-Program umożliwia użytkownikowi rysowanie i manipulowanie różnymi typami cząsteczek 
-(piasek, drewno, woda, gaz, ogień) na wirtualnym polu, obserwując ich zachowanie 
-pod wpływem symulowanej grawitacji i interakcji pomiędzy nimi.
+**Particle Sandbox Simulator** to interaktywny symulator cząsteczek typu "falling sand".
+Użytkownik rysuje różne materiały (piasek, wodę, olej, lawę, kwas, gaz, ogień...) na planszy
+i obserwuje, jak spadają, płyną, unoszą się i reagują ze sobą.
 
-**Główna koncepcja:** Projekt stanowi rozwinięcie popularnych symulatorów "sand games",
-gdzie każda cząsteczka podlega indywidualnym regułom fizykę i interakcjom z sąsiednimi cząsteczkami.
+**Główna koncepcja:** każda komórka planszy to jedna cząsteczka. Sposób poruszania się wynika
+z jej stanu skupienia i gęstości, a oddziaływania między materiałami są opisane w jednej tabeli reakcji.
 
 ### Funkcjonalności:
 
--  **Symulacja fizyki/grawitacji** - cząsteczki spadają naturalne
--  **Wiele typów cząsteczek** - Piasek, Drewno, Woda, Gaz, Ogień z unikalnymi właściwościami
--  **Interakcje między cząsteczkami** - piasek przenika wodę, gaz powiewa cząsteczkami, ogień rozprzestrzenia się
--  **Interfejs użytkownika** - ImGui dla kontroli symulacji
--  **Interaktywny pędzel** - dostosowywany promień rysowania
--  **Kontrola symulacji** - pauza/wznowienie, czyszczenie sceny
--  **Wizualizacja siatki** - opcjonalna siatka dla orientacji przestrzennej
--  **Tryb "sypania się piasku"** - automatyczne dodawanie piasku z góry
+- **12 materiałów** - piasek, kamień, drewno, woda, olej, lawa, kwas, gaz, ogień, żar, dym, para
+- **Fizyka oparta na gęstości** - piasek tonie w wodzie, olej pływa po wodzie, gaz unosi się nad dymem
+- **Grawitacja z przyspieszeniem** - swobodnie spadające cząsteczki przyspieszają, w cieczy toną powoli
+- **Reakcje** - ogień podpala drewno (które tli się jako żar), gaz wybucha, lawa z wodą zastyga w kamień
+  i wytwarza parę, para skrapla się w krople wody, kwas rozpuszcza piasek, kamień i drewno
+- **Czas życia** - ogień gaśnie w dym, dym znika, para wraca jako deszcz
+- **Efekty wizualne** - każda cząsteczka ma własny odcień, ogień migocze i zmienia kolor, lawa się żarzy,
+  dym i para płynnie zanikają
+- **Pędzel** - regulowany promień (także kółkiem myszy), podgląd pędzla, rysowanie bez przerw
+  przy szybkich ruchach, tryb zastępowania
+- **Źródło u góry** - automatyczne sypanie/lanie wybranego materiału
+- **Kontrola symulacji** - pauza, praca krokowa, prędkość x1-x8, limit FPS / VSync
+- **Przykładowa scena** - gotowa scena pokazująca reakcje (płonący most nad lawą, wybuch gazu, kwas)
+- **Zrzuty ekranu** do plików PNG
+- **Zmiana rozmiaru świata i cząsteczek** w trakcie działania programu
 
 ---
 
-##  Spójność i Kompletność
+## Spójność i Kompletność
 
 ### Wersja Od Początku Do Końca
 
 Projekt jest **w pełni funkcjonalny i kompletny**:
 
-1. **Inicjalizacja** - Program uruchamia się bez błędów, inicjalizuje okno GLFW i kontekst ImGui
-2. **Pętla główna** - Ciągła pętla zdarzeń obsługuje wejście, aktualizuje symulację i renderuje scenę
-3. **Symulacja** - Fizyka cząsteczek jest w pełni zaimplementowana z obsługą wszystkich typów
-4. **Interfejs użytkownika** - Panel ImGui z kontrolami do sterowania parametrami symulacji
-5. **Zakończenie** - Poprawne czyszczenie zasobów i zamknięcie aplikacji
+1. **Inicjalizacja** - jedno okno SFML z panelem ImGui (przez ImGui-SFML)
+2. **Pętla główna** - zdarzenia → pędzel → krok symulacji → rysowanie świata → panel UI
+3. **Symulacja** - wszystkie materiały i reakcje działają na jednej planszy
+4. **Interfejs użytkownika** - panel ImGui z paletą materiałów, ustawieniami pędzla, symulacji i świata
+5. **Zakończenie** - zasoby zwalniane automatycznie (RAII, `std::unique_ptr`)
 
 ### Spójność Architektury
 
-- **Konsystentne podejście do obiektów** - każda klasa ma jasno określoną odpowiedzialność
-- **Zarządzanie cyklем życia** - Settings przechowuje konfigurację, App zarządza oknem i logiką
+- **Każda klasa ma jedną odpowiedzialność** - `Simulation` liczy fizykę, `SimulationRenderer` rysuje,
+  `App` obsługuje okno, wejście i panel
+- **Dane zamiast warunków** - właściwości materiałów i reakcje są w tabelach, a nie w `if`-ach
 
 ---
 
-##  Wkład Własny
+## Wkład Własny
 
-Projekt stanowi **znaczące rozwinięcie koncepcji symulatora piasku** z dodatkowymi elementami:
+### 1. Materiały opisane danymi
 
-### 1. **Rozszerzony System Typów Cząsteczek**
+Każdy materiał to jeden wiersz w tabeli [`kMaterials`](src/simulation/Material.h): kolor, stan skupienia
+(ciało stałe / sypkie / ciecz / gaz), gęstość, rozpływanie się na boki, lepkość, czas życia
+i w co zamienia się po jego upływie. Nowy materiał to zwykle jeden nowy wiersz.
 
-- Standardowy symulator piasku zawiera głównie piasek
-- **Dodane przez nas:** Woda (szybko spada, centruje się), Drewno (stałe, niezniszczalne), Gaz (rozprzestrzeniajacy się), Ogień (interakcje termiczne)
-- Każdy typ ma **unikalne reguły fizyki** i interakcje
+### 2. Jedna reguła ruchu
 
-### 2. **Zaawansowana Fizyka Cząsteczek**
+Zamiast osobnych funkcji `canMoveToSand`, `canMoveToWater`, `canMoveToGas`... jest jedna reguła
+[`canDisplace`](src/simulation/Simulation.cpp): cząsteczka może wejść w komórkę pustą albo w ciecz/gaz
+o mniejszej gęstości (gazy: odwrotnie) i wtedy obie zamieniają się miejscami. Dzięki temu cząsteczki
+nigdy się nie duplikują ani nie znikają.
+
+### 3. Tabela reakcji
+
+Wszystkie oddziaływania są w [`kReactions`](src/simulation/Reactions.h), np.:
 
 ```cpp
-// Piasek - naturalnie pada, przenika wodę
-// Woda - płynie na boki, jest przytłaczana przez piasek
-// Gaz - unosi się w górę, rozprzestrzenia się chaotycznie
-// Drewno - statyczne, nie spada
-// Ogień - rozprzestrzenia się, interakcje termiczne
+// a dotyka b  ->  a staje się aBecomes, b staje się bBecomes (z prawdopodobieństwem chance na krok)
+{ParticleType::Lava, ParticleType::Water, ParticleType::Stone, ParticleType::Steam, 0.50f},
+{ParticleType::Fire, ParticleType::Wood,  ParticleType::Fire,  ParticleType::Ember, 0.05f},
 ```
 
-### 3. **Inteligentne Rozszerzenie Pola**
+### 4. Aktualizacja w miejscu z "zegarem"
 
-- Implementacja **losowej permutacji kolumn** (`std::shuffle`) aby uniknąć tendencji kierunkowych
-- Zapewnia naturalne, asymetryczne zachowanie cząsteczek
+Jedna plansza zamiast dwóch buforów. Każda komórka pamięta, w którym kroku była ostatnio aktualizowana,
+więc cząsteczka, która przesunęła się w nieodwiedzone jeszcze miejsce, nie zostanie przesunięta drugi raz.
+Kierunek przechodzenia kolumn zmienia się co wiersz i co krok, więc żadna strona nie jest uprzywilejowana.
 
-### 4. **Dwa Systemy Renderingu**
+### 5. Szybki rendering
 
-- **SFML** dla renderingu symulacji (szybkość, optymalizacja)
-- **ImGui** dla interfejsu użytkownika (responsywność, łatwa modyfikacja)
-- Integracja OpenGL dla zaawansowanej grafiki
-
-### 5. **Tryb "Sypania Piasku"**
-
-- Autorskie rozszerzenie pozwalające na automatyczne generowanie piasku
-- Możliwość obserwacji długoterminowych efektów symulacji
-
-### 6. **Elastyczna Architektura Settings**
-
-- Łatwa możliwość rozszerzenia o nowe parametry
-- Centralizacja konfiguracji zmniejsza coupling
+Cała plansza to jedna tekstura (jeden piksel na cząsteczkę) rozciągnięta na okno: jedno wysłanie tekstury
+i jedno wywołanie rysowania na klatkę, niezależnie od liczby cząsteczek.
 
 ---
 
-##  Wymagania Techniczne
+## Wymagania Techniczne
 
 ### Środowisko Kompilacji
 
-- **Kompilator**: GCC (MinGW na Windows, np. via MSYS2 UCRT64)
-- **Standard**: C++20 (`-std=c++20`)
+- **Kompilator**: GCC 11+ (np. MinGW z CLion lub MSYS2 UCRT64), Clang lub MSVC
+- **Standard**: C++20
 - **System budowania**: CMake 3.28+
-- **System operacyjny**: Windows (z MSYS2) / Linux / macOS
+- **System operacyjny**: Windows / Linux / macOS
 
-### Biblioteki Wymagane
+### Biblioteki (pobierane automatycznie przez CMake FetchContent)
 
-- SFML 3.0.1 (rendering symulacji)
-- GLFW 3.3.9 (zarządzanie oknem OpenGL)
-- ImGui (interfejs użytkownika)
-- OpenGL (silnik graficzny) 3.3+
-
-### Zasoby Systemowe
-
-- RAM: minimum 512 MB
-- VRAM: minimum 256 MB (dla OpenGL)
-- Rozdzielczość: minimum 800x600 pikseli
+- SFML 3.0.1 - okno, wejście, rendering
+- Dear ImGui 1.91.9b - interfejs użytkownika
+- ImGui-SFML 3.0 - połączenie ImGui z oknem SFML
 
 ---
 
-##  Instrukcja Obsługi
+## Instrukcja Obsługi
 
 ### Sterowanie
 
-| Akcja             | Przycisk              | Efekt                            |
-| ----------------- |-----------------------| -------------------------------- |
-| **Rysowanie**     | Lewy przycisk myszy   | Dodaje cząsteczki wybranego typu |
-| **Usuwanie**      | Prawy przycisk myszy  | Usuwa cząsteczki                 |
-| **Wyczyszczenie** | `R`                   | Czyści całą scenę                |
-| **Przerwa**       | Guzik UI             | Wstrzymuje/wznawia symulację     |
-| **Siatka**        | Guzik UI              | Pokazuje/ukrywa siatkę pomimo    |
+| Akcja                  | Przycisk               |
+|------------------------|------------------------|
+| Rysowanie              | Lewy przycisk myszy    |
+| Ścieranie              | Prawy przycisk myszy   |
+| Promień pędzla         | Kółko myszy            |
+| Wybór materiału        | `1`-`9`, `0`           |
+| Pauza / wznowienie     | `Spacja`               |
+| Jeden krok symulacji   | `N`                    |
+| Wyczyszczenie świata   | `R`                    |
+| Źródło u góry          | `D`                    |
+| Przykładowa scena      | `S`                    |
+| Siatka                 | `G`                    |
+| Zrzut ekranu (PNG)     | `F12`                  |
 
-### Panel Sterowania ImGui
+### Panel Sterowania
 
-1. **Brush Radius** - dostosuj promień pędzla (1-50 pikseli)
-2. **Particle Type** - wybierz typ cząsteczki (Piasek/Drewno/Woda/Gaz/Ogień)
-3. **Simulation Speed** - ustaw liczbę FPS (30-120)
-4. **Dripping Sand** - włącz tryb automatycznego dodawania piasku
-5. **Show Grid** - wyświetl siatkę orientacyjną
+1. **Materiały** - paleta 12 materiałów (opis po najechaniu myszą)
+2. **Pędzel** - promień, tryb zastępowania, źródło u góry z wyborem materiału
+3. **Symulacja** - pauza, krok, czyszczenie, prędkość, VSync / limit FPS, siatka, przykładowa scena, zrzut ekranu
+4. **Ustawienia świata** - rozmiar cząstki i wymiary świata (przycisk "Zastosuj")
+5. **Statystyki** - FPS, czas kroku symulacji, liczba cząsteczek, materiał pod kursorem
 
 ---
 
-## ️ Architektura i Struktura Kodu
+## Architektura i Struktura Kodu
 
 ### Struktura Katalogów
 
 ```
 src/
-├── main.cpp                 # Punkt wejścia, inicjalizacja GLFW/ImGui
-├── App.h/App.cpp           # Główna klasa aplikacji, zarządzanie oknem SFML
+├── main.cpp                    # Punkt wejścia
+├── App.h/App.cpp               # Okno, pętla główna, pędzel, panel ImGui
 ├── settings/
-│   ├── Settings.h/cpp      # Konfiguracja globalna (rozmiar, FPS, itp.)
+│   └── Settings.h              # Rozmiar świata i cząsteczek
 ├── simulation/
-│   ├── Particle.h          # Struktura pojedynczej cząsteczki
-│   ├── SandSimulation.h/cpp# Silnik symulacji fizykigrawitacji
-├── UI/
-│   ├── GridShape.h/cpp     # Rysowanie siatki
-│   ├── SimulationImage.h/cpp# Konwersja stanu symulacji na teksturę
-└── utils/
-    ├── Utils.h/cpp         # Funkcje pomocnicze (konwersje współrzędnych)
+│   ├── Material.h              # Typy cząsteczek i tabela ich właściwości
+│   ├── Reactions.h             # Tabela reakcji między materiałami
+│   ├── Simulation.h/cpp        # Silnik symulacji (ruch, reakcje, czas życia)
+│   ├── Scenes.h/cpp            # Przykładowa scena
+│   └── Random.h                # Szybki generator liczb losowych (xorshift)
+└── UI/
+    ├── ParticleColors.h/cpp    # Kolory i efekty wizualne cząsteczek
+    └── SimulationRenderer.h/cpp# Tekstura świata, siatka, zrzuty ekranu
 ```
+
+Część `simulation/` i `UI/ParticleColors` nie zależy od SFML, więc można ją testować bez okna.
 
 ---
 
-##  Biblioteki Niestandardowe
+## Biblioteki Niestandardowe
 
 ### 1. SFML (Simple Fast Multimedia Library) - 3.0.1
 
-**Cel**: Renderowanie 2D symulacji, zarządzanie oknem
+**Cel**: okno, obsługa zdarzeń, rendering 2D
 
-np.
--  `sf::RenderWindow` - okno renderowania
--  `sf::Event` - obsługa zdarzeń (mysz, klawiatura)
--  `sf::Vector2i` - współrzędne 2D
+- `sf::RenderWindow` - okno aplikacji
+- `sf::Texture`, `sf::VertexArray` - świat rysowany jako jedna tekstura
+- `sf::Image` - zapis zrzutów ekranu do PNG
 
-**Implementacja**: [src/App.cpp](src/App.cpp#L1) - `runFrame()` obsługuje zdarzenia i render SFML
-
----
-
-### 2. ImGui (Dear ImGui)
-
-**Cel**: Interfejs użytkownika, panele sterowania
-
--  Slidery do kontroli parametrów
--  Buttony do sterowania symulacją
--  Kolorowe ikony dla typów cząsteczek
-
-**Implementacja**: [src/main.cpp](src/main.cpp#L1) - inicjalizacja ImGui, pętla zdarzeń
+**Implementacja**: [src/App.cpp](src/App.cpp), [src/UI/SimulationRenderer.cpp](src/UI/SimulationRenderer.cpp)
 
 ---
 
-### 3. GLFW (Graphics Library Framework) - 3.3.9
+### 2. Dear ImGui
 
-**Cel**: Zarządzanie oknem OpenGL, kontekst renderowania
+**Cel**: panel sterowania
 
--  `glfwCreateWindow()` - tworzenie okna
--  Synchronizacja V-sync
--  Kontekst OpenGL 3.3 Core Profile
--  Obsługa wejścia klawiatury/myszy
+- Kolorowa paleta materiałów z podpowiedziami
+- Slidery, przyciski, listy rozwijane, tabela skrótów
+- Własny styl i systemowa czcionka z polskimi znakami
 
-**Implementacja**: [src/main.cpp](src/main.cpp#L10-L30) - inicjalizacja GLFW, tworzenie kontekstu
-
----
-
-
-**Punktacja Kryteriów**: Brak bibliotek niestandardowych = maksymalnie 3 punkty z laboratoriów. Nasz projekt używa **czterech zaawansowanych bibliotek** - **pełna punktacja** 
+**Implementacja**: [src/App.cpp](src/App.cpp) - `App::drawUi()`
 
 ---
 
-##  Użycie AI
+### 3. ImGui-SFML
+
+**Cel**: rysowanie ImGui bezpośrednio w oknie SFML
+
+Wcześniej projekt używał dwóch okien (GLFW dla ImGui i SFML dla symulacji) i ręcznie przełączał
+konteksty OpenGL. ImGui-SFML pozwala mieć jedno okno i jedną pętlę główną.
+
+**Implementacja**: [src/App.cpp](src/App.cpp) - `ImGui::SFML::Init/Update/Render`
+
+---
+
+## Użycie AI
 
 ### Gdzie i Jak Było Używane AI
 
-#### 1. **Optymalizacja Algorytmu Symulacji** 
+#### 1. Losowa kolejność kolumn (wersja pierwotna)
 
-- **Gdzie**: [src/simulation/SandSimulation.cpp](src/simulation/SandSimulation.cpp#L25-L35)
-- **Problem**: Cząsteczki miały tendencję kierunkową (preferowały prawo)
-- **Rozwiązanie AI**: Użycie `std::shuffle()` do randomizacji kolejności kolumn
-- **Kod**:
+- **Problem**: cząsteczki miały tendencję kierunkową (preferowały prawo)
+- **Rozwiązanie AI**: `std::shuffle()` kolejności kolumn
+- **Obecnie**: zastąpione naprzemiennym kierunkiem przechodzenia wierszy (tańsze, ten sam efekt)
 
-```cpp
-std::vector<int> cols(width_);
-std::iota(cols.begin(), cols.end(), 0);
-std::shuffle(cols.begin(), cols.end(), engine_); // AI suggestion
-for (int col : cols) { ... }
-```
-
-- **Znaczenie**: Poprawiło naturalność symulacji
-
-#### 2. **System Budowania CMake** 
+#### 2. System budowania CMake
 
 - **Gdzie**: [CMakeLists.txt](CMakeLists.txt)
-- **Problem**: Integracja wielu bibliotek z FetchContent
-- **Rozwiązanie AI**: Prawidłowa konfiguracja target_link_libraries
-- **Znaczenie**: Automatyczne pobieranie zależności
+- **Problem**: integracja wielu bibliotek z FetchContent
+- **Rozwiązanie AI**: konfiguracja `FetchContent` i `target_link_libraries`
 
-- **Narzędzia**: Claude Sonnet 4.6, Chat GPT-5.5
+#### 3. Przegląd kodu i przebudowa silnika
+
+- **Narzędzie**: Claude (Claude Code)
+- **Przegląd** wskazał m.in.: wyciek pamięci (`unique_ptr::release()` zamiast `reset()`), odczyt poza tablicą
+  po ponownym otwarciu symulacji (statyczny wektor w `App::runFrame`), duplikowanie wody pod pędzlem
+  i znikanie cząsteczek nadpisywanych przez ogień
+- **Przyczyna większości błędów**: dwa bufory planszy czytane niespójnie (część reguł czytała stary bufor,
+  część nowy), przez co wynik zależał od kolejności `if`-ów
+- **Zmiany**: jedna plansza z zamianą miejsc i "zegarem" komórek, tabela materiałów, tabela reakcji,
+  przejście z GLFW + SFML na jedno okno ImGui-SFML, rendering przez teksturę,
+  nowe materiały (kamień, olej, lawa, kwas, żar, dym, para), efekty wizualne, przykładowa scena, zrzuty ekranu
+
+- **Narzędzia**: Claude Sonnet 4.6, Claude Opus 5.5, Chat GPT-5.5
 
 ---
 
-##  Instrukcja Instalacji
+## Instrukcja Instalacji
 
 ### Przedwarunki
 
-- **GCC z C++20**: `g++ --version` powinno zwrócić wersję >= 11.0
+- **Kompilator C++20**: np. `g++ --version` >= 11
 - **CMake**: `cmake --version` >= 3.28
-- **Git**: Do klonowania zależności
+- **Git**: do pobrania zależności
 
-### Krok 1: Przygotowanie MSYS2 (Windows)
+### Krok 1: Przygotowanie MSYS2 (Windows, jeśli nie używasz CLion)
 
 ```bash
-# Jeśli nie masz MSYS2, pobierz z https://www.msys2.org/
 # W terminalu MSYS2:
 pacman -S mingw-w64-ucrt64-cmake
 pacman -S mingw-w64-ucrt64-gcc
-pacman -S mingw-w64-ucrt64-make
+pacman -S mingw-w64-ucrt64-ninja
 ```
 
 ### Krok 2: Klonowanie Projektu
@@ -280,119 +275,77 @@ cd Particle_Sandbox
 ### Krok 3: Budowanie
 
 ```bash
-mkdir build
-cd build
-cmake ..
-cmake --build . --config Debug
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
 ```
+
+Domyślnie budowana jest wersja Release: symulacja bez optymalizacji działa kilka razy wolniej.
 
 ### Krok 4: Uruchomienie
 
 ```bash
-./bin/main  # Linux/Mac
-./bin/main.exe  # Windows
+./build/bin/main        # Linux/Mac
+./build/bin/main.exe    # Windows
 ```
 
 ### Rozwiązywanie Problemów
 
-- **Błąd CMake**: Upewnij się, że GCC jest w PATH
-- **Błąd SFML**: Czekaj na pobranie zależności (FetchContent)
-- **Błąd OpenGL**: Upewnij się, że karta graficzna obsługuje OpenGL 3.3+
+- **Błąd CMake**: upewnij się, że kompilator jest w PATH
+- **Pierwsza konfiguracja trwa długo**: CMake pobiera SFML, ImGui i ImGui-SFML
 
 ---
 
-##  Jakość Kodu
+## Jakość Kodu
 
 ### 1. Konwencja Nazewnictwa
 
- **Spójne i jasne**:
-
 ```cpp
-// Member variables - underscore suffix
-windowWidth_        // Settings::windowWidth_
-mousePressed_       // App::leftMousePressed_
-grid_               // SandSimulation::grid_
+// Pola klas - podkreślnik na końcu
+cells_, clock_, brushRadius_
 
 // Funkcje - camelCase
-initWindow()        // App::initWindow()
-updateSand()        // SandSimulation::updateSand()
-getParticleColor()  // getParticleColor(ParticleType)
+step(), tryMove(), canDisplace(), paintStroke()
 
-// Stałe - UPPER_SNAKE_CASE
-// (brak, ale gotowe do dodania)
+// Stałe - prefiks k
+kMaterials, kReactions, kMaxBrushRadius
 
-// Enums - PascalCase
-ParticleType::Sand
-ParticleType::Water
+// Enumy - PascalCase
+ParticleType::Sand, State::Liquid
 ```
 
 ### 2. Wcięcia i Formatowanie
 
- **Konsistentne 4 spacje, brak tabów**:
-
-```cpp
-void App::runFrame() {
-    if (!window_.isOpen())
-        return;
-
-    window_.setActive(true);
-    // ...
-}
-```
+Spójne 4 spacje, brak tabów.
 
 ### 3. Komentarze
 
- **Znaczące i informacyjne**:
+Komentarze tłumaczą *dlaczego*, a nie *co*:
 
 ```cpp
-// random order of columns (prevent gas and water to prefer right side)
-std::shuffle(cols.begin(), cols.end(), engine_);
-
-// switches with water
-if (newGrid_[i + width_].getType() == ParticleType::Water) {
-    // swap logic
-}
-
-// Inicjalization GLFW  (w main.cpp)
-if (!glfwInit()) { ... }
+// Alternate the column direction every row and every step: no side is preferred.
+// The displaced particle has had its turn too.
+// Loose materials are sprayed rather than stamped: it looks natural and pours while held.
 ```
 
-### 4. Rozbicie na Funkcje
+### 4. Brak powtórzeń
 
- **DRY - Don't Repeat Yourself**:
+- Ruch zależy od stanu skupienia (`movePowder`, `moveLiquid`, `moveGas`), a nie od typu cząsteczki
+- Każde przesunięcie przechodzi przez jedną funkcję `tryMove`, a każda decyzja "kto kogo wypycha"
+  przez jedną funkcję `canDisplace`
+- Reakcje to dane w tabeli, a nie kod rozrzucony po funkcjach `update*`
 
-- `getParticleColor()` - centralne mapowanie kolorów
-- `getParticleName()` - mapowanie nazw
-- `updateSand()`, `updateWater()` itd. - odrębne funkcje dla każdego typu
-- `isInside()` - walidacja granic
-- `canMoveTo()`, `canMoveToWater()` itd. - predykaty ruchu
+### 5. Bezpieczeństwo pamięci
 
-### 5. Bezpieczeństwo Typów
+- `std::unique_ptr` dla symulacji i renderera, `std::vector` dla planszy
+- Brak `new`/`delete` i surowych wskaźników posiadających zasoby
+- Brak globalnego stanu (wcześniej `Utils` trzymał statyczną kopię ustawień)
 
- **C++20, `[[nodiscard]]` atrybuty**:
+### 6. Wydajność
 
-```cpp
-[[nodiscard]] unsigned int particleNumberWidth() const {
-    return windowWidth / particleSize;
-}
-```
-
-### 6. Memory Safety
-
- **Prawidłowe zarządzanie zasobami**:
-
-- `std::unique_ptr<App>` w main.cpp
-- `std::vector<Particle>` dla buforu
-- Brak raw pointerów w logice biznesowej
-
-### 7. Struktura Modułów
-
- **Logiczny podział odpowiedzialności**:
-
-- `simulation/` - fizyka
-- `UI/` - grafika
-- `settings/` - konfiguracja
-- `utils/` - funkcje pomocnicze
+- Brak alokacji pamięci w pętli symulacji
+- Szybki generator xorshift zamiast `std::uniform_*_distribution`
+- Siatka budowana raz, a nie co klatkę
+- Domyślny świat 320×240: krok symulacji ok. 1 ms, kolorowanie ok. 0.35 ms
 
 ---
 
@@ -400,31 +353,21 @@ if (!glfwInit()) { ... }
 
 ### Spełnienie Wymagań
 
-| Wymóg                      | Notatka                                                            |
-|----------------------------| ------------------------------------------------------------------ |
-| Spójność i kompletność     | Wersja od początku do końca, pełnie funkcjonalna                   |
-| Wkład własny               | Rozszerzony system typów, fizyka cząsteczek, integracja renderingu |
-| Biblioteki niestandardowe  | SFML, ImGui, GLFW, OpenGL (4 biblioteki)                           |
-| Jakość kodu                 | Wcięcia, nazewnictwo, komentarze, moduły                           |
-| Repozytorium Git           | Dostępne w Git                                                     |
-| Użycie AI                   | Udokumentowane z linkami do kodu                                   |
-
-### Statystyki Projektu
-
-- **Linie kodu**: ~2000 (bez bibliotek)
-- **Pliki źródłowe**: 10 (`.cpp` + `.h`)
-- **Klasy/Struktury**: 8
-- **Moduły**: 5 (`simulation`, `UI`, `settings`, `utils`, główny)
-- **Biblioteki zewnętrzne**: 4
-- **Funkcje**: ~40+
+| Wymóg                      | Notatka                                                                |
+|----------------------------|------------------------------------------------------------------------|
+| Spójność i kompletność     | Wersja od początku do końca, w pełni funkcjonalna                      |
+| Wkład własny               | 12 materiałów, tabela reakcji, fizyka gęstości, efekty, scena demo     |
+| Biblioteki niestandardowe  | SFML, Dear ImGui, ImGui-SFML                                           |
+| Jakość kodu                | Wcięcia, nazewnictwo, komentarze, moduły, brak powtórzeń               |
+| Repozytorium Git           | Dostępne w Git                                                         |
+| Użycie AI                  | Udokumentowane powyżej                                                 |
 
 ---
 
-##  Licencja
+## Licencja
 
 Projekt wykorzystuje biblioteki open-source na licencji:
 
 - SFML: zlib/libpng License
-- ImGui: MIT License
-- GLFW: zlib/libpng License
-- OpenGL: Publiczny standard
+- Dear ImGui: MIT License
+- ImGui-SFML: MIT License

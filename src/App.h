@@ -1,54 +1,81 @@
+#pragma once
+
 #include <SFML/Graphics.hpp>
 
-#include "UI/GridShape.h"
-#include "simulation/SandSimulation.h"
+#include <memory>
+#include <optional>
+#include <string>
+
 #include "settings/Settings.h"
-#include "UI/SimulationImage.h"
-#include <iostream>
-#include <imgui.h>
+#include "simulation/Random.h"
+#include "simulation/Simulation.h"
+#include "UI/SimulationRenderer.h"
 
-#include "utils/Utils.h"
-
+// One window: the world on the left, the ImGui control panel on the right.
 class App {
 public:
-	App(const Settings &settings) : settings_(settings),
-		gridShape_(settings_.windowWidth, settings_.windowHeight, settings_.particleSize),
-		sandSimulation_(settings_),
-		simulationImage_(settings_),
-		leftMousePressed_(false),
-		rightMousePressed_(false),
-		mousePosition_({0, 0}),
-		run_(true),
-		showGrid_(true)
+    App();
+    ~App();
 
-	{ Utils::setSettings(settings_); };
+    App(const App&) = delete;
+    App& operator=(const App&) = delete;
 
-	void runFrame();
-	void update();
-	void render();
-	void initWindow();
-
-	bool isWindowOpen() const { return window_.isOpen(); }
-	void setBrushRadius(const int radius) { settings_.hoverRadius = radius; }
-
-	void stop() {run_ = false;}
-	void start() {run_ = true;}
-	bool& getRunState() {return run_;}
-	bool& getGridState() {return showGrid_;}
-	bool& getDrippingSandState() {return settings_.drippingSand;}
-
-	void setFps(int fps) {window_.setFramerateLimit(fps);}
-	void setBrush(ParticleType particleType) {settings_.currentBrush = particleType;}
+    void run();
 
 private:
-	Settings settings_;
-	sf::RenderWindow window_;
-	GridShape gridShape_;
-	SandSimulation sandSimulation_;
-	SimulationImage simulationImage_;
-	sf::Vector2i mousePosition_;
-	bool leftMousePressed_;
-	bool rightMousePressed_;
-	bool run_;
-	bool showGrid_;
+    // world
+    void rebuildWorld();
+    void stepSimulation();
+    void drip();
+
+    // input
+    void processEvent(const sf::Event& event);
+    std::optional<sf::Vector2i> cursorCell() const;
+    void applyBrush();
+    void paintStroke(sf::Vector2i from, sf::Vector2i to, bool erase);
+    void paintCircle(int centerX, int centerY, bool erase);
+
+    // drawing
+    void drawUi();
+    void drawMaterialPalette();
+    void drawBrushPreview();
+    void applyFrameLimit();
+    void takeScreenshot();
+    void showStatus(std::string message);
+
+    Settings settings_;        // settings of the current world
+    Settings pendingSettings_; // edited in the panel, applied with a button
+
+    sf::RenderWindow window_;
+    std::unique_ptr<Simulation> simulation_;
+    std::unique_ptr<SimulationRenderer> renderer_;
+    sf::Clock frameClock_;
+    Random random_;
+
+    // brush
+    ParticleType brush_ = ParticleType::Sand;
+    int brushRadius_ = 4;
+    bool replaceMode_ = false;
+    std::optional<sf::Vector2i> lastStrokeCell_;
+
+    // source at the top of the world (the old "dripping sand", now for any material)
+    bool dripping_ = false;
+    ParticleType dripMaterial_ = ParticleType::Sand;
+
+    // simulation control
+    bool paused_ = false;
+    bool stepRequested_ = false;
+    int stepsPerFrame_ = 1;
+    bool showGrid_ = false;
+    bool vsync_ = false;
+    int fpsLimit_ = 60;
+
+    // requests from the panel, carried out outside the ImGui frame
+    bool rebuildRequested_ = false;
+    bool screenshotRequested_ = false;
+
+    // stats
+    float simulationMs_ = 0.f;
+    std::string statusMessage_;
+    float statusTimeLeft_ = 0.f;
 };
